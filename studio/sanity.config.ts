@@ -5,7 +5,7 @@ import {schemaTypes} from './schemaTypes'
 
 export default defineConfig({
   name: 'default',
-  title: 'thanal-website',
+  title: 'Thanal Studio',
 
   projectId: 'jnfoaz0g',
   dataset: 'thanal',

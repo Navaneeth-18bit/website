@@ -1,4 +1,4 @@
-import { FormEvent, useRef, useState } from 'react';
+import { FormEvent, MouseEvent, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
@@ -69,7 +69,7 @@ function App() {
     setMessageSent(true);
   };
 
-  const handleDonation = (event: FormEvent<HTMLFormElement>) => {
+  const handleDonation = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     setDonationSent(true);
   };
