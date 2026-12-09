@@ -24,35 +24,34 @@ export function HeroSection({ slideshowMedia, onDonateClick }: HeroSectionProps)
   const donationsEnabled = siteSettings?.donationsEnabled !== false;
 
   const slides: ResolvedSlide[] = useMemo(() => {
-    if (slideshowMedia && slideshowMedia.length > 0) {
-      return slideshowMedia
-        .map((item, idx): ResolvedSlide | null => {
-          if (item.mediaType === 'video') {
-            const parsed = parseVideoUrl(item.videoUrl);
-            if (!parsed) return null;
-            return {
-              id: item._key || `video-${idx}`,
-              video: parsed.kind === 'mp4' ? parsed.src : undefined,
-              iframeSrc: parsed.kind === 'iframe' ? parsed.src : undefined,
-              alt: item.caption || 'Thanal MEC event highlight video',
-              description:
-                item.caption || 'Students showing up for their community, one act of care at a time.',
-            };
-          }
+    if (!slideshowMedia || slideshowMedia.length === 0) return [];
 
-          const imgUrl = getImageUrl(item.image, { width: 1800 });
-          if (!imgUrl) return null;
+    return slideshowMedia
+      .map((item, idx): ResolvedSlide | null => {
+        if (item.mediaType === 'video') {
+          const parsed = parseVideoUrl(item.videoUrl);
+          if (!parsed) return null;
           return {
-            id: item._key || `photo-${idx}`,
-            image: imgUrl,
-            alt: item.caption || 'Thanal MEC event photo',
+            id: item._key || `video-${idx}`,
+            video: parsed.kind === 'mp4' ? parsed.src : undefined,
+            iframeSrc: parsed.kind === 'iframe' ? parsed.src : undefined,
+            alt: item.caption || 'Thanal MEC event highlight video',
             description:
               item.caption || 'Students showing up for their community, one act of care at a time.',
           };
-        })
-        .filter((s): s is ResolvedSlide => s !== null);
-    }
-    return [];
+        }
+
+        const imgUrl = getImageUrl(item.image, { width: 1800 });
+        if (!imgUrl) return null;
+        return {
+          id: item._key || `photo-${idx}`,
+          image: imgUrl,
+          alt: item.caption || 'Thanal MEC event photo',
+          description:
+            item.caption || 'Students showing up for their community, one act of care at a time.',
+        };
+      })
+      .filter((s): s is ResolvedSlide => s !== null);
   }, [slideshowMedia]);
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);

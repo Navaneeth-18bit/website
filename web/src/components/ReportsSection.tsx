@@ -10,7 +10,7 @@ type ReportsSectionProps = {
 };
 
 export function ReportsSection({ annualReports, loading, error }: ReportsSectionProps) {
-  const displayReports = annualReports?.slice(0, 3) ?? [];
+  const displayReports = annualReports ? annualReports.slice(0, 3) : [];
 
   return (
     <section className="reports-section" id="reports">
@@ -36,69 +36,71 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
           </div>
         </div>
 
-        <div className="reports-grid">
-          {error ? (
-            <div className="page-state-card reports-empty-state">
-              <FileText size={25} strokeWidth={1.5} aria-hidden="true" />
-              <h3>Annual reports are temporarily unavailable</h3>
-              <p>Please check your connection and try again.</p>
-            </div>
-          ) : loading ? (
-            <div className="page-state-card reports-empty-state">Loading annual reports…</div>
-          ) : displayReports.length > 0 ? (
-            displayReports.map((report, index) => {
-                const coverUrl = getImageUrl(report.coverImage, { width: 800, height: 500, fit: 'crop' });
-                return (
-                  <article
-                    className={`report-card ${index === 0 ? 'featured-report' : ''}`}
-                    key={report._id}
-                  >
-                    <Link to={`/reports/annual/${report.slug}`} className="report-card-link">
-                      <div
-                        className="report-cover"
-                        style={
-                          coverUrl
-                            ? {
-                                backgroundImage: `linear-gradient(180deg, rgba(16,45,38,0.45), rgba(16,45,38,0.88)), url(${coverUrl})`,
-                                backgroundSize: 'cover',
-                                backgroundPosition: 'center',
-                              }
-                            : undefined
-                        }
-                      >
-                        <FileText size={27} strokeWidth={1.2} />
-                        <span>
-                          THANAL
-                          <br />
-                          MEC
-                        </span>
-                        <strong>{report.year}</strong>
-                        <i>Annual report</i>
-                      </div>
+        {loading ? (
+          <div className="page-state-card">Loading annual reports…</div>
+        ) : error ? (
+          <div className="page-state-card">
+            Could not load annual reports right now. Please try again shortly.
+          </div>
+        ) : displayReports.length === 0 ? (
+          <div className="page-state-card">
+            <FileText size={28} strokeWidth={1.5} aria-hidden="true" />
+            <h3>No annual reports published yet</h3>
+            <p>Publish Annual Reports in Sanity Studio to feature them here.</p>
+          </div>
+        ) : (
+          <div className="reports-grid">
+            {displayReports.map((report, index) => {
+              const coverUrl = getImageUrl(report.coverImage, {
+                width: 800,
+                height: 500,
+                fit: 'crop',
+              });
+              return (
+                <article
+                  className={`report-card ${index === 0 ? 'featured-report' : ''}`}
+                  key={report._id}
+                >
+                  <Link to={`/reports/annual/${report.slug}`} className="report-card-link">
+                    <div
+                      className="report-cover"
+                      style={
+                        coverUrl
+                          ? {
+                              backgroundImage: `linear-gradient(180deg, rgba(16,45,38,0.45), rgba(16,45,38,0.88)), url(${coverUrl})`,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center',
+                            }
+                          : undefined
+                      }
+                    >
+                      <FileText size={27} strokeWidth={1.2} />
+                      <span>
+                        THANAL
+                        <br />
+                        MEC
+                      </span>
+                      <strong>{report.year}</strong>
+                      <i>Annual report</i>
+                    </div>
 
-                      <div className="report-content">
-                        <p className="report-year">{report.year}</p>
-                        <h3>{report.title}</h3>
-                        <p>{report.summary || 'Read the complete annual report blog.'}</p>
-                        <div className="report-footer">
-                          <span>Annual Report Blog</span>
-                          <span className="report-read-cta">
-                            Read report <ArrowRight size={14} />
-                          </span>
-                        </div>
+                    <div className="report-content">
+                      <p className="report-year">{report.year}</p>
+                      <h3>{report.title}</h3>
+                      <p>{report.summary || 'Read the complete annual report blog.'}</p>
+                      <div className="report-footer">
+                        <span>Annual Report Blog</span>
+                        <span className="report-read-cta">
+                          Read report <ArrowRight size={14} />
+                        </span>
                       </div>
-                    </Link>
-                  </article>
-                );
-              })
-          ) : (
-            <div className="page-state-card reports-empty-state">
-              <FileText size={25} strokeWidth={1.5} aria-hidden="true" />
-              <h3>No annual reports published yet</h3>
-              <p>New annual reports will appear here when they are published.</p>
-            </div>
-          )}
-        </div>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
