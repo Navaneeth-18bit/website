@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { siteInfo } from '@/data/siteContent';
+import { useSiteData } from '@/lib/useSanityData';
 
 type HeaderProps = {
   onDonateClick: () => void;
@@ -8,6 +10,18 @@ type HeaderProps = {
 
 export function Header({ onDonateClick }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { siteSettings } = useSiteData();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHome = location.pathname === '/';
+  const donationsEnabled = siteSettings?.donationsEnabled !== false;
+  const siteTitle = siteSettings?.siteTitle?.trim() || 'Thanal MEC';
+  const announcement = siteSettings?.announcementText?.trim();
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -22,8 +36,16 @@ export function Header({ onDonateClick }: HeaderProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [menuOpen]);
 
-  const handleNavClick = () => {
+  const handleContactClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
     setMenuOpen(false);
+
+    if (isHome) {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    navigate('/#contact');
   };
 
   const handleDonateClick = () => {
@@ -32,17 +54,23 @@ export function Header({ onDonateClick }: HeaderProps) {
   };
 
   return (
-    <header className="topbar">
+    <header className={isHome ? 'topbar' : 'topbar topbar-solid'}>
+      {announcement ? (
+        <div className="announcement-bar" role="status">
+          <div className="content-width">{announcement}</div>
+        </div>
+      ) : null}
+
       <div className="topbar-inner">
-        <a className="brand" href="#top" aria-label="Thanal MEC home">
+        <Link className="brand" to="/" aria-label={`${siteTitle} home`}>
           <span className="brand-mark">
             <img src="/image.png" alt="Thanal MEC logo" />
           </span>
           <span className="brand-text">
-            <strong>{siteInfo.name}</strong>
+            <strong>{siteTitle}</strong>
             <small>{siteInfo.subname}</small>
           </span>
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -56,21 +84,32 @@ export function Header({ onDonateClick }: HeaderProps) {
         </button>
 
         <nav id="primary-navigation" className={menuOpen ? 'nav-links nav-open' : 'nav-links'}>
-          <a href="#what-thanal-means" onClick={handleNavClick}>
-            What Thanal Means
-          </a>
-          <a href="#messages" onClick={handleNavClick}>
-            Messages
-          </a>
-          <a href="#initiatives" onClick={handleNavClick}>
-            Initiatives
-          </a>
-          <a href="#contact" onClick={handleNavClick}>
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-active' : undefined)}>
+            Home
+          </NavLink>
+          <NavLink
+            to="/core-team"
+            className={({ isActive }) => (isActive ? 'nav-active' : undefined)}
+          >
+            Core Team
+          </NavLink>
+          <NavLink to="/events" className={({ isActive }) => (isActive ? 'nav-active' : undefined)}>
+            Events
+          </NavLink>
+          <NavLink
+            to="/reports"
+            className={({ isActive }) => (isActive ? 'nav-active' : undefined)}
+          >
+            Reports
+          </NavLink>
+          <a href="/#contact" onClick={handleContactClick}>
             Contact
           </a>
-          <button type="button" className="nav-donate" onClick={handleDonateClick}>
-            Donate
-          </button>
+          {donationsEnabled ? (
+            <button type="button" className="nav-donate" onClick={handleDonateClick}>
+              Donate
+            </button>
+          ) : null}
         </nav>
       </div>
     </header>

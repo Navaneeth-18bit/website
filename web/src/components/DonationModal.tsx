@@ -1,17 +1,30 @@
 import { useEffect, useState } from 'react';
-import type { FormEvent } from 'react';
-import { ArrowRight, Check, ShieldCheck, X } from 'lucide-react';
-import { donationPresets } from '@/data/siteContent';
+import {
+  Check,
+  Copy,
+  ExternalLink,
+  Landmark,
+  QrCode,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
+import { getImageUrl } from '@/lib/sanity';
+import { useSiteData } from '@/lib/useSanityData';
 
 type DonationModalProps = {
   open: boolean;
   onClose: () => void;
 };
 
-export function DonationModal({ open, onClose }: DonationModalProps) {
-  const [donationAmount, setDonationAmount] = useState('500');
-  const [donationSent, setDonationSent] = useState(false);
+type PaymentTab = 'upi' | 'bank';
 
+export function DonationModal({ open, onClose }: DonationModalProps) {
+  const { siteSettings, donationSettings, loading, error } = useSiteData();
+  const [activeTab, setActiveTab] = useState<PaymentTab>('upi');
+  const [donationAmount, setDonationAmount] = useState('');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const donationsEnabled = siteSettings?.donationsEnabled !== false;
   const numericAmount = Number(donationAmount);
   const isValidAmount = Number.isFinite(numericAmount) && numericAmount > 0;
 
@@ -23,7 +36,6 @@ export function DonationModal({ open, onClose }: DonationModalProps) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setDonationSent(false);
         onClose();
       }
     };
@@ -37,24 +49,30 @@ export function DonationModal({ open, onClose }: DonationModalProps) {
 
   if (!open) return null;
 
-  const handleClose = () => {
-    setDonationSent(false);
-    onClose();
-  };
+  const qrUrl = getImageUrl(donationSettings?.upiQrCode, { width: 700 });
+  const upiId = donationSettings?.upiId?.trim();
+  const bank = donationSettings?.bankAccount;
 
-  const handleAmountChange = (rawValue: string) => {
-    const digitsOnly = rawValue.replace(/[^\d]/g, '');
-    setDonationAmount(digitsOnly);
-  };
+  const upiDeepLink = upiId
+    ? `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(
+        bank?.accountHolderName || 'Thanal MEC',
+      )}${isValidAmount ? `&am=${numericAmount}` : ''}&cu=INR`
+    : null;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!isValidAmount) return;
-    setDonationSent(true);
+  const copyValue = async (key: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      window.setTimeout(() => {
+        setCopiedKey((current) => (current === key ? null : current));
+      }, 1800);
+    } catch {
+      // Clipboard API unavailable
+    }
   };
 
   return (
-    <div className="modal-backdrop" onClick={handleClose}>
+    <div className="modal-backdrop" onClick={onClose}>
       <div
         className="donation-modal"
         role="dialog"
@@ -65,77 +83,189 @@ export function DonationModal({ open, onClose }: DonationModalProps) {
         <button
           type="button"
           className="modal-close"
-          onClick={handleClose}
+          onClick={onClose}
           aria-label="Close donation window"
         >
           <X size={20} />
         </button>
 
-        {donationSent ? (
-          <div className="success-state modal-success">
-            <span>
-              <Check size={20} />
-            </span>
-            <h3 id="donation-modal-title">Thank you for choosing kindness.</h3>
-            <p>
-              Your intention to contribute ₹{numericAmount.toLocaleString('en-IN')} matters. The
-              donation experience will be connected here soon.
-            </p>
-            <button type="button" className="button button-dark" onClick={handleClose}>
-              Done
-            </button>
-          </div>
+        <p className="eyebrow">
+          <span /> Give with purpose
+        </p>
+        <h2 id="donation-modal-title">
+          Your kindness,
+          <br />
+          <em>in motion.</em>
+        </h2>
+
+        {!donationsEnabled ? (
+          <p className="modal-text">
+            Online donations are currently paused by the Thanal team. Please reach out via our
+            contact section if you would like to contribute directly.
+          </p>
         ) : (
-          <form onSubmit={handleSubmit}>
-            <p className="eyebrow">
-              <span /> Give with purpose
-            </p>
-            <h2 id="donation-modal-title">
-              Your kindness,
-              <br />
-              <em>in motion.</em>
-            </h2>
+          <>
             <p className="modal-text">
-              Choose an amount to start a ripple. Every contribution supports Thanal’s student-led
-              humanitarian work.
+              Every contribution supports Thanal’s student-led humanitarian work at MEC, Kochi.
             </p>
-            <div className="amount-grid" role="group" aria-label="Preset donation amounts">
-              {donationPresets.map((amount) => (
-                <button
-                  type="button"
-                  className={donationAmount === amount ? 'amount active' : 'amount'}
-                  key={amount}
-                  onClick={() => setDonationAmount(amount)}
-                >
-                  ₹{amount}
-                </button>
-              ))}
+
+            <div className="payment-tabs" role="tablist" aria-label="Donation payment method">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'upi'}
+                className={activeTab === 'upi' ? 'payment-tab active' : 'payment-tab'}
+                onClick={() => setActiveTab('upi')}
+              >
+                <QrCode size={15} aria-hidden="true" />
+                <span>UPI QR Code</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'bank'}
+                className={activeTab === 'bank' ? 'payment-tab active' : 'payment-tab'}
+                onClick={() => setActiveTab('bank')}
+              >
+                <Landmark size={15} aria-hidden="true" />
+                <span>Bank Transfer</span>
+              </button>
             </div>
-            <label className="custom-amount">
-              Or enter another amount (₹)
-              <input
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                placeholder="Enter amount"
-                value={donationAmount}
-                onChange={(event) => handleAmountChange(event.target.value)}
-              />
-            </label>
-            <button
-              type="submit"
-              className="button button-dark full-width"
-              disabled={!isValidAmount}
-            >
-              {isValidAmount
-                ? `Continue with ₹${numericAmount.toLocaleString('en-IN')}`
-                : 'Enter a valid amount'}{' '}
-              <ArrowRight size={17} />
-            </button>
+
+            {loading ? (
+              <div className="donation-empty">Loading payment details…</div>
+            ) : error && !donationSettings ? (
+              <div className="donation-empty">
+                Payment details could not be loaded. Check your connection and try again.
+              </div>
+            ) : activeTab === 'upi' ? (
+              <div className="upi-panel">
+                {qrUrl ? (
+                  <div className="qr-frame">
+                    <img src={qrUrl} alt="Thanal MEC UPI QR Code" />
+                  </div>
+                ) : (
+                  <div className="donation-empty">
+                    UPI QR code has not been uploaded in Sanity Studio yet.
+                  </div>
+                )}
+
+                {upiId ? (
+                  <div className="copy-row">
+                    <div>
+                      <small>UPI ID</small>
+                      <strong>{upiId}</strong>
+                    </div>
+                    <button
+                      type="button"
+                      className="copy-btn"
+                      onClick={() => copyValue('upi', upiId)}
+                      aria-label="Copy UPI ID"
+                    >
+                      {copiedKey === 'upi' ? <Check size={14} /> : <Copy size={14} />}
+                      <span>{copiedKey === 'upi' ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                ) : null}
+
+                {upiDeepLink ? (
+                  <div className="upi-amount-box">
+                    <label className="custom-amount">
+                      Optional amount for UPI app (₹)
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="Enter amount"
+                        value={donationAmount}
+                        onChange={(event) =>
+                          setDonationAmount(event.target.value.replace(/[^\d]/g, ''))
+                        }
+                      />
+                    </label>
+                    <a href={upiDeepLink} className="button button-dark full-width">
+                      Pay {isValidAmount ? `₹${numericAmount.toLocaleString('en-IN')} ` : ''}via UPI
+                      App <ExternalLink size={16} />
+                    </a>
+                  </div>
+                ) : null}
+              </div>
+            ) : bank ? (
+              <div className="bank-panel">
+                <div className="bank-row">
+                  <div>
+                    <small>Account Holder Name</small>
+                    <strong>{bank.accountHolderName}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    className="copy-btn"
+                    onClick={() => copyValue('holder', bank.accountHolderName)}
+                  >
+                    {copiedKey === 'holder' ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copiedKey === 'holder' ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+
+                <div className="bank-row">
+                  <div>
+                    <small>Account Number</small>
+                    <strong className="mono">{bank.accountNumber}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    className="copy-btn"
+                    onClick={() => copyValue('account', bank.accountNumber)}
+                  >
+                    {copiedKey === 'account' ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copiedKey === 'account' ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+
+                <div className="bank-row">
+                  <div>
+                    <small>IFSC Code</small>
+                    <strong className="mono">{bank.ifscCode}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    className="copy-btn"
+                    onClick={() => copyValue('ifsc', bank.ifscCode)}
+                  >
+                    {copiedKey === 'ifsc' ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copiedKey === 'ifsc' ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+
+                <div className="bank-meta-grid">
+                  <div>
+                    <small>Bank</small>
+                    <strong>{bank.bankName}</strong>
+                  </div>
+                  {bank.branchName ? (
+                    <div>
+                      <small>Branch</small>
+                      <strong>{bank.branchName}</strong>
+                    </div>
+                  ) : null}
+                  {bank.accountType ? (
+                    <div>
+                      <small>Account Type</small>
+                      <strong className="capitalize">{bank.accountType}</strong>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            ) : (
+              <div className="donation-empty">
+                Bank account details have not been added in Sanity Studio yet.
+              </div>
+            )}
+
             <p className="secure-note">
-              <ShieldCheck size={15} /> Secure giving experience · Frontend preview
+              <ShieldCheck size={15} /> Direct transfer to Thanal MEC · Managed via Sanity
             </p>
-          </form>
+          </>
         )}
       </div>
     </div>

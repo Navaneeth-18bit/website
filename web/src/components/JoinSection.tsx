@@ -1,10 +1,15 @@
 import { ArrowRight, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useSiteData } from '@/lib/useSanityData';
 
 type JoinSectionProps = {
   onDonateClick: () => void;
 };
 
 export function JoinSection({ onDonateClick }: JoinSectionProps) {
+  const { siteSettings } = useSiteData();
+  const donationsEnabled = siteSettings?.donationsEnabled !== false;
+
   return (
     <section className="join-section content-width">
       <div className="join-inner">
@@ -24,9 +29,15 @@ export function JoinSection({ onDonateClick }: JoinSectionProps) {
             You don’t need a grand plan to make a difference. Start with what you have, where you
             are, and join a growing circle of people who care.
           </p>
-          <button type="button" className="button button-amber" onClick={onDonateClick}>
-            Join the movement <ArrowRight size={17} />
-          </button>
+          {donationsEnabled ? (
+            <button type="button" className="button button-amber" onClick={onDonateClick}>
+              Join the movement <ArrowRight size={17} />
+            </button>
+          ) : (
+            <Link to="/events" className="button button-amber">
+              Explore our events <ArrowRight size={17} />
+            </Link>
+          )}
         </div>
 
         <Heart className="join-heart" size={145} strokeWidth={0.7} aria-hidden="true" />

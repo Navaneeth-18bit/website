@@ -1,49 +1,60 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { DonationModal } from '@/components/DonationModal';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { ContactSection } from '@/components/ContactSection';
-import { HeroSection } from '@/components/HeroSection';
-import { ImpactSection } from '@/components/ImpactSection';
-import { InitiativesSection } from '@/components/InitiativesSection';
-import { JoinSection } from '@/components/JoinSection';
-import { MessagesSection } from '@/components/MessagesSection';
-import { ReportsSection } from '@/components/ReportsSection';
-import { StorySection } from '@/components/StorySection';
+import { SiteProvider } from '@/lib/SiteContext';
+import { AnnualReportDetailPage } from '@/pages/AnnualReportDetailPage';
+import { CoreTeamPage } from '@/pages/CoreTeamPage';
+import { EventDetailPage } from '@/pages/EventDetailPage';
+import { EventsPage } from '@/pages/EventsPage';
+import { HomePage } from '@/pages/HomePage';
+import { ReportsPage } from '@/pages/ReportsPage';
 
-function App() {
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function AppShell() {
   const [donationOpen, setDonationOpen] = useState(false);
-  const [contactPrefill, setContactPrefill] = useState({ message: '', version: 0 });
-
-  const handlePrefillContact = (message: string) => {
-    setContactPrefill((current) => ({
-      message,
-      version: current.version + 1,
-    }));
-  };
 
   return (
     <div className="site-shell">
+      <ScrollManager />
       <Header onDonateClick={() => setDonationOpen(true)} />
 
-      <main id="top">
-        <HeroSection onDonateClick={() => setDonationOpen(true)} />
-        <ImpactSection />
-        <StorySection />
-        <MessagesSection />
-        <InitiativesSection onSelectInitiative={handlePrefillContact} />
-        <ReportsSection onRequestReport={handlePrefillContact} />
-        <JoinSection onDonateClick={() => setDonationOpen(true)} />
-        <ContactSection
-          prefilledMessage={contactPrefill.message}
-          prefillVersion={contactPrefill.version}
-        />
-      </main>
+      <Routes>
+        <Route path="/" element={<HomePage onDonateClick={() => setDonationOpen(true)} />} />
+        <Route path="/core-team" element={<CoreTeamPage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/events/:slug" element={<EventDetailPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
+        <Route path="/reports/annual/:slug" element={<AnnualReportDetailPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
       <Footer />
 
       <DonationModal open={donationOpen} onClose={() => setDonationOpen(false)} />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <SiteProvider>
+        <AppShell />
+      </SiteProvider>
+    </BrowserRouter>
   );
 }
 

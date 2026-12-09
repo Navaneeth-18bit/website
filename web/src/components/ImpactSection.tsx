@@ -1,21 +1,48 @@
-import { HandCoins, HeartHandshake, Sprout } from 'lucide-react';
-import { impactStats } from '@/data/siteContent';
-import type { ImpactIconName } from '@/data/siteContent';
+import { HandCoins, HeartPulse, UtensilsCrossed } from 'lucide-react';
+import { formatCount, formatINR } from '@/lib/formatters';
+import type { HomePageData } from '@/types/sanity';
 
-function ImpactIcon({ name }: { name: ImpactIconName }) {
-  switch (name) {
-    case 'sprout':
-      return <Sprout className="impact-icon" size={44} strokeWidth={1.25} aria-hidden="true" />;
-    case 'coins':
-      return <HandCoins className="impact-icon" size={44} strokeWidth={1.25} aria-hidden="true" />;
-    case 'hands':
-      return (
-        <HeartHandshake className="impact-icon" size={44} strokeWidth={1.25} aria-hidden="true" />
-      );
-  }
-}
+type ImpactSectionProps = {
+  homePage?: HomePageData | null;
+};
 
-export function ImpactSection() {
+export function ImpactSection({ homePage }: ImpactSectionProps) {
+  const stats = [
+    {
+      id: 'charity-spent',
+      icon: <HandCoins className="impact-icon" size={44} strokeWidth={1.25} aria-hidden="true" />,
+      value:
+        typeof homePage?.totalCharitySpent === 'number'
+          ? formatINR(homePage.totalCharitySpent)
+          : null,
+      label: homePage?.totalCharitySpentLabel?.trim() || 'Total amount spent for charity',
+    },
+    {
+      id: 'food-packets',
+      icon: (
+        <UtensilsCrossed className="impact-icon" size={44} strokeWidth={1.25} aria-hidden="true" />
+      ),
+      value:
+        typeof homePage?.foodPacketsDonated === 'number'
+          ? `${formatCount(homePage.foodPacketsDonated)}+`
+          : null,
+      label: homePage?.foodPacketsDonatedLabel?.trim() || 'Food packets donated',
+    },
+    {
+      id: 'dialysis-kits',
+      icon: <HeartPulse className="impact-icon" size={44} strokeWidth={1.25} aria-hidden="true" />,
+      value:
+        typeof homePage?.dialysisKitsDonated === 'number'
+          ? `${formatCount(homePage.dialysisKitsDonated)}+`
+          : null,
+      label: homePage?.dialysisKitsDonatedLabel?.trim() || 'Dialysis kits donated',
+    },
+  ];
+
+  const availableStats = stats.filter((stat) => stat.value !== null);
+
+  if (availableStats.length === 0) return null;
+
   return (
     <section className="impact-strip" id="impact" aria-label="Our impact">
       <div className="impact-wave-top" aria-hidden="true">
@@ -25,14 +52,11 @@ export function ImpactSection() {
       </div>
 
       <div className="impact-inner content-width">
-        {impactStats.map((stat) => (
+        {availableStats.map((stat) => (
           <div className="impact-stat" key={stat.id}>
-            <ImpactIcon name={stat.icon} />
-            <p className="stat-title">
-              <span>{stat.line1}</span>
-              <br />
-              <span>{stat.line2}</span>
-            </p>
+            {stat.icon}
+            <strong className="stat-number">{stat.value}</strong>
+            <p className="stat-title">{stat.label}</p>
           </div>
         ))}
       </div>

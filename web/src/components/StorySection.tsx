@@ -1,5 +1,5 @@
 import { ArrowDownRight } from 'lucide-react';
-import { photos, storyContent } from '@/data/siteContent';
+import { storyContent } from '@/data/siteContent';
 
 export function StorySection() {
   return (
@@ -9,8 +9,8 @@ export function StorySection() {
       aria-labelledby="what-thanal-means-heading"
     >
       <div className="story-media">
-        <div className="story-image-frame">
-          <img src={photos.hands} alt="A supportive hand held by a volunteer" />
+        <div className="story-image-frame story-art" aria-label={storyContent.caption}>
+          <span className="story-art-mark" aria-hidden="true">T</span>
           <div className="story-caption">{storyContent.caption}</div>
         </div>
       </div>

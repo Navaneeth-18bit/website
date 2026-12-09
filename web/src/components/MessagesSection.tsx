@@ -1,7 +1,14 @@
 import { Quote } from 'lucide-react';
-import { careMessages } from '@/data/siteContent';
+import { getImageUrl } from '@/lib/sanity';
+import type { OpinionCard } from '@/types/sanity';
 
-export function MessagesSection() {
+type MessagesSectionProps = {
+  opinions?: OpinionCard[] | null;
+};
+
+export function MessagesSection({ opinions }: MessagesSectionProps) {
+  if (!opinions || opinions.length === 0) return null;
+
   return (
     <section
       className="messages-section"
@@ -12,44 +19,53 @@ export function MessagesSection() {
         <div className="section-heading-row">
           <div>
             <p className="eyebrow">
-              <span /> Voices from schools &amp; palliative care
+              <span /> Voices &amp; reflections
             </p>
             <h2 id="messages-section-heading">
               Messages that <em>stay with us.</em>
             </h2>
           </div>
           <p>
-            Reflections and notes from partner schools and palliative care teams we work alongside.
+            Reflections and notes from people, partners, and communities we work alongside.
           </p>
         </div>
 
         <div className="messages-grid">
-          {careMessages.map((item) => (
-            <article className="message-card" key={item.id}>
-              <div className="message-card-top">
-                <span
-                  className={
-                    item.category === 'Palliative Care'
-                      ? 'message-badge message-badge-care'
-                      : 'message-badge message-badge-school'
-                  }
-                >
-                  {item.category}
-                </span>
-                <Quote className="message-quote-icon" size={20} strokeWidth={1.6} aria-hidden="true" />
-              </div>
+          {opinions.map((item) => {
+                const photoUrl = getImageUrl(item.photo, { width: 200, height: 200, fit: 'crop' });
+                return (
+                  <article className="message-card" key={item._id}>
+                    <div className="message-card-top opinion-card-top">
+                      <div className="opinion-author">
+                        {photoUrl ? (
+                          <img
+                            className="opinion-avatar"
+                            src={photoUrl}
+                            alt={item.name}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span className="opinion-avatar opinion-avatar-fallback" aria-hidden="true">
+                            {item.name.charAt(0).toUpperCase()}
+                          </span>
+                        )}
+                        <div>
+                          <strong>{item.name}</strong>
+                          {item.designation ? <span>{item.designation}</span> : null}
+                        </div>
+                      </div>
+                      <Quote
+                        className="message-quote-icon"
+                        size={20}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                    </div>
 
-              <blockquote className="message-quote">“{item.quote}”</blockquote>
-
-              <footer className="message-card-footer">
-                <div>
-                  <strong>{item.senderRole}</strong>
-                  <span>{item.organization}</span>
-                </div>
-                <time>{item.year}</time>
-              </footer>
-            </article>
-          ))}
+                    <blockquote className="message-quote">“{item.content}”</blockquote>
+                  </article>
+                );
+              })}
         </div>
       </div>
     </section>
