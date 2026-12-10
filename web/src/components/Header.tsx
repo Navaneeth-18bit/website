@@ -135,15 +135,15 @@ export function Header({ onDonateClick }: HeaderProps) {
           <a href="/#gallery" onClick={handleSectionClick('gallery')}>
             Gallery
           </a>
-          <a href="/#events" onClick={handleSectionClick('events')}>
+          <Link to="/events" onClick={() => setMenuOpen(false)}>
             Events
-          </a>
-          <a href="/#finances" onClick={handleSectionClick('finances')}>
+          </Link>
+          <Link to="/finances" onClick={() => setMenuOpen(false)}>
             Finances
-          </a>
-          <a href="/#reports" onClick={handleSectionClick('reports')}>
+          </Link>
+          <Link to="/reports" onClick={() => setMenuOpen(false)}>
             Reports
-          </a>
+          </Link>
           <Link to="/core-team" onClick={() => setMenuOpen(false)}>
             Core Members
           </Link>
