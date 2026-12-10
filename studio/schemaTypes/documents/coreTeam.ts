@@ -11,14 +11,13 @@ export const coreTeam = defineType({
       name: 'year',
       title: 'Academic year',
       type: 'string',
-      validation: (rule) => rule.required(),
       description: 'For example, 2025–26.',
     }),
     defineField({
       name: 'startYear',
       title: 'Starting year',
       type: 'number',
-      validation: (rule) => rule.required().integer().min(2011).max(2100),
+      validation: (rule) => rule.integer().min(2011).max(2100),
       description: 'The first year of this team year, used to show newer teams first.',
     }),
     defineField({
@@ -33,7 +32,6 @@ export const coreTeam = defineType({
       title: 'Team members',
       type: 'array',
       of: [defineArrayMember({type: 'reference', to: [{type: 'teamMember'}]})],
-      validation: (rule) => rule.required().min(1),
       description:
         'Choose members from this year’s team. Create a new member from this list, then drag to reorder.',
     }),

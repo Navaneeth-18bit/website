@@ -18,7 +18,6 @@ export const teamMember = defineType({
       name: 'position',
       title: 'Position or role',
       type: 'string',
-      validation: (rule) => rule.required(),
       description: 'For example, President, Secretary or Treasurer.',
     }),
     defineField({
@@ -26,7 +25,6 @@ export const teamMember = defineType({
       title: 'Photo',
       type: 'image',
       options: {hotspot: true},
-      validation: (rule) => rule.required(),
     }),
   ],
   preview: {

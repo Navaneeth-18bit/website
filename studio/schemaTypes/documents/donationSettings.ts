@@ -17,7 +17,6 @@ export const donationSettings = defineType({
       type: 'image',
       fieldset: 'upi',
       options: {hotspot: false},
-      validation: (rule) => rule.required(),
       description: 'Upload the current UPI QR code. The image will not be cropped.',
     }),
     defineField({
@@ -32,7 +31,6 @@ export const donationSettings = defineType({
       title: 'Bank account details',
       type: 'bankAccount',
       fieldset: 'bank',
-      validation: (rule) => rule.required(),
     }),
   ],
   preview: {

@@ -42,7 +42,7 @@ export const homePage = defineType({
       title: 'Total amount spent for charity (₹)',
       type: 'number',
       fieldset: 'impact',
-      validation: (rule) => rule.required().min(0),
+      validation: (rule) => rule.min(0),
     }),
     defineField({
       name: 'foodPacketsDonatedLabel',
@@ -56,7 +56,7 @@ export const homePage = defineType({
       title: 'Food packets donated',
       type: 'number',
       fieldset: 'impact',
-      validation: (rule) => rule.required().integer().min(0),
+      validation: (rule) => rule.integer().min(0),
     }),
     defineField({
       name: 'dialysisKitsDonatedLabel',
@@ -70,7 +70,7 @@ export const homePage = defineType({
       title: 'Dialysis kits donated',
       type: 'number',
       fieldset: 'impact',
-      validation: (rule) => rule.required().integer().min(0),
+      validation: (rule) => rule.integer().min(0),
     }),
   ],
   preview: {

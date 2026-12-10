@@ -9,7 +9,6 @@ export const monthlyEventFinance = defineType({
       name: 'eventName',
       title: 'Event or activity name',
       type: 'string',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'revenue',
@@ -29,7 +28,6 @@ export const monthlyEventFinance = defineType({
       name: 'profit',
       title: 'Profit or surplus (₹)',
       type: 'number',
-      validation: (rule) => rule.required(),
       description: 'Net amount after expenses. This can be zero or a negative amount.',
     }),
   ],
