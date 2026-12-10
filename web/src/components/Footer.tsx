@@ -1,5 +1,6 @@
 import { ArrowUpRight, Instagram, Mail, Phone, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SiteLogo } from '@/components/SiteLogo';
 import { useSiteData } from '@/lib/useSanityData';
 
 export function Footer() {
@@ -13,7 +14,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer-brand">
-        <img src="/image.png" alt="Thanal MEC logo" />
+        <SiteLogo variant="footer" />
         <span>
           To Humans,
           <br />

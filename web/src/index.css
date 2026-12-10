@@ -505,12 +505,32 @@ h2 em {
 
 /* ===== Impact strip (post-hero statistics) ===== */
 .impact-strip {
-  background: #28473e;
+  background: #45583f;
   color: #f4efe2;
-  margin-top: 0;
-  padding: 0 0 52px;
+  margin-top: -48px;
+  padding: clamp(30px, 4vw, 64px) 0 calc(50px + clamp(30px, 4vw, 64px));
   position: relative;
   z-index: 3;
+}
+
+.impact-wave-top {
+  bottom: calc(100% - 1px);
+  height: 50px;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+.impact-wave-top svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.impact-wave-top path {
+  fill: #45583f;
 }
 
 .impact-wave-bottom {
@@ -547,31 +567,22 @@ h2 em {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 0 12px;
+  padding: 0 3px;
   text-align: center;
-}
-
-.impact-stat + .impact-stat {
-  border-left: 1px solid #ffffff26;
-}
-
-.stat-number {
-  font-family: Georgia, serif;
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1.1;
 }
 
 .impact-icon {
   color: #aeb78e;
-  height: 44px;
-  width: 44px;
+  height: clamp(26px, 3.5vw, 44px);
+  width: clamp(26px, 3.5vw, 44px);
 }
 
 .stat-title {
   color: #f4efe2;
-  max-width: 17ch;
-  font-size: 16px;
-  font-weight: 500;
+  max-width: 16ch;
+  overflow-wrap: anywhere;
+  font-size: clamp(13px, 1.6vw, 20px);
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.35;
   margin: 0;
@@ -1632,23 +1643,6 @@ h2 em {
     padding-bottom: 0;
   }
 
-  .impact-strip {
-    padding: 0 0 60px;
-  }
-
-  .impact-wave-bottom {
-    height: 58px;
-  }
-
-  .impact-inner {
-    gap: 30px;
-    grid-template-columns: 1fr;
-  }
-
-  .impact-stat + .impact-stat {
-    border-left: 0;
-  }
-
   .story-section,
   .contact-section {
     gap: 44px;
@@ -1763,14 +1757,6 @@ h2 em {
   .hero-lead {
     font-size: 14px;
     margin-bottom: 22px;
-  }
-
-  .impact-strip {
-    padding: 0 0 48px;
-  }
-
-  .impact-wave-bottom {
-    height: 46px;
   }
 
   .story-art {

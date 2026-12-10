@@ -2,6 +2,11 @@ export const SITE_SETTINGS_QUERY = `
   *[_id == "siteSettings"][0]{
     _id,
     siteTitle,
+    primaryLogo{ ..., asset->{ _id, url, metadata { dimensions } } },
+    darkModeLogo{ ..., asset->{ _id, url, metadata { dimensions } } },
+    footerLogo{ ..., asset->{ _id, url, metadata { dimensions } } },
+    favicon{ ..., asset->{ _id, url, metadata { dimensions } } },
+    logoAltText,
     donationsEnabled,
     announcementText,
     email,

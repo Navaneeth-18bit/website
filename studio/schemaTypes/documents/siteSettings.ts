@@ -3,21 +3,60 @@ import {defineField, defineType} from 'sanity'
 
 export const siteSettings = defineType({
   name: 'siteSettings',
-  title: 'Site & Contact Settings',
+  title: 'Site, Branding & Contact Settings',
   type: 'document',
   icon: CogIcon,
   fieldsets: [
+    {name: 'branding', title: 'Branding', options: {collapsible: true, collapsed: false}},
     {name: 'website', title: 'Website settings', options: {collapsible: true, collapsed: false}},
     {name: 'contact', title: 'Contact Us', options: {collapsible: true, collapsed: false}},
   ],
   fields: [
     defineField({
       name: 'siteTitle',
-      title: 'Website name',
+      title: 'Organisation name',
       type: 'string',
-      fieldset: 'website',
+      fieldset: 'branding',
       initialValue: 'Thanal MEC',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'primaryLogo',
+      title: 'Primary website logo',
+      type: 'image',
+      fieldset: 'branding',
+      options: {hotspot: false},
+      description: 'Used in the site navigation and as the default footer logo.',
+    }),
+    defineField({
+      name: 'darkModeLogo',
+      title: 'Dark mode logo (optional)',
+      type: 'image',
+      fieldset: 'branding',
+      options: {hotspot: false},
+      description: 'Used in the dark site navigation when provided.',
+    }),
+    defineField({
+      name: 'footerLogo',
+      title: 'Footer logo (optional)',
+      type: 'image',
+      fieldset: 'branding',
+      options: {hotspot: false},
+    }),
+    defineField({
+      name: 'favicon',
+      title: 'Favicon',
+      type: 'image',
+      fieldset: 'branding',
+      options: {hotspot: false},
+      description: 'Used for the browser tab icon. A square image is recommended.',
+    }),
+    defineField({
+      name: 'logoAltText',
+      title: 'Logo alternative text',
+      type: 'string',
+      fieldset: 'branding',
+      description: 'Accessible description used for the navigation and footer logos.',
     }),
     defineField({
       name: 'donationsEnabled',
@@ -65,6 +104,6 @@ export const siteSettings = defineType({
     }),
   ],
   preview: {
-    prepare: () => ({title: 'Site & Contact Settings'}),
+    prepare: () => ({title: 'Site, Branding & Contact Settings'}),
   },
 })
