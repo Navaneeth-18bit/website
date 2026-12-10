@@ -3020,6 +3020,11 @@ h2 em {
 
 /* ===== Mobile usability refinements ===== */
 @media (max-width: 850px) {
+  .topbar,
+  .topbar.topbar-solid {
+    background-color: rgba(24, 60, 50, 0.72);
+  }
+
   .topbar-inner {
     min-height: 72px;
   }
