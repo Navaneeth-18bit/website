@@ -31,8 +31,9 @@ export function HomePage({ onDonateClick }: HomePageProps) {
   );
 
   useEffect(() => {
-    if (location.hash === '#contact') {
-      const target = document.getElementById('contact');
+    if (location.hash) {
+      const sectionId = location.hash.slice(1);
+      const target = document.getElementById(sectionId);
       if (target) {
         window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
       }

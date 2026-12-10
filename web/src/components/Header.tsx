@@ -36,16 +36,19 @@ export function Header({ onDonateClick }: HeaderProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [menuOpen]);
 
-  const handleContactClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleSectionClick = (sectionId: string) => (
+    event: React.MouseEvent<HTMLAnchorElement>,
+  ) => {
     event.preventDefault();
     setMenuOpen(false);
 
     if (isHome) {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      window.history.replaceState(null, '', `/#${sectionId}`);
       return;
     }
 
-    navigate('/#contact');
+    navigate(`/#${sectionId}`);
   };
 
   const handleDonateClick = () => {
@@ -84,15 +87,18 @@ export function Header({ onDonateClick }: HeaderProps) {
         </button>
 
         <nav id="primary-navigation" className={menuOpen ? 'nav-links nav-open' : 'nav-links'}>
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-active' : undefined)}>
-            Home
-          </NavLink>
-          <NavLink
-            to="/core-team"
-            className={({ isActive }) => (isActive ? 'nav-active' : undefined)}
+          <a
+            href="/#what-thanal-means"
+            onClick={handleSectionClick('what-thanal-means')}
           >
-            Core Team
-          </NavLink>
+            What Thanal Means
+          </a>
+          <a
+            href="/#initiatives"
+            onClick={handleSectionClick('initiatives')}
+          >
+            Initiatives
+          </a>
           <NavLink to="/events" className={({ isActive }) => (isActive ? 'nav-active' : undefined)}>
             Events
           </NavLink>
@@ -102,7 +108,13 @@ export function Header({ onDonateClick }: HeaderProps) {
           >
             Reports
           </NavLink>
-          <a href="/#contact" onClick={handleContactClick}>
+          <NavLink
+            to="/core-team"
+            className={({ isActive }) => (isActive ? 'nav-active' : undefined)}
+          >
+            Core Members
+          </NavLink>
+          <a href="/#contact" onClick={handleSectionClick('contact')}>
             Contact
           </a>
           {donationsEnabled ? (
