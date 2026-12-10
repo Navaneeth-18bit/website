@@ -181,7 +181,7 @@ h2 em {
 .nav-links {
   align-items: center;
   display: flex;
-  gap: 28px;
+  gap: 22px;
 }
 
 .nav-links > a {
@@ -1538,7 +1538,7 @@ h2 em {
   }
 
   .nav-links {
-    gap: 18px;
+    gap: 14px;
   }
 
   .nav-links > a {
@@ -2849,6 +2849,45 @@ h2 em {
 .events-section,
 .core-members-section {
   padding-block: clamp(48px, 7vw, 96px);
+}
+
+.finances-section {
+  background: #e9ede0;
+  border-bottom: 1px solid #d9dfd1;
+  border-top: 1px solid #d9dfd1;
+  padding: clamp(64px, 8vw, 104px) 0;
+}
+
+.finances-heading {
+  margin-bottom: 44px;
+}
+
+.finances-preview-badge {
+  color: #6f7e75;
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.finances-preview-sheet .financial-sheet-header {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.finances-preview-sheet h3 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.finances-preview-balances {
+  margin-bottom: 0;
 }
 
 .giving-hand {
