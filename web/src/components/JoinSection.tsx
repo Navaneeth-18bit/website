@@ -16,9 +16,6 @@ export function JoinSection({ onDonateClick }: JoinSectionProps) {
     <RevealSection className="join-section content-width">
       <div className="join-inner">
         <div>
-          <p className="eyebrow light">
-            <span /> Your next small step
-          </p>
           <h2>
             Kindness is
             <br />
