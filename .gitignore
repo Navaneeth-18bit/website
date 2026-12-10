@@ -21,6 +21,10 @@ logs/
 .env.*
 *.local
 
+# Local seeding content and media (never committed)
+SEED_CONTENT.md
+studio/seed-assets/
+
 # Misc
 .DS_Store
 .idea/
