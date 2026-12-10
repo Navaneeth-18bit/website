@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react';
+import { RevealSection } from '@/components/RevealSection';
+import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { parseVideoUrl } from '@/lib/formatters';
 import { getImageUrl } from '@/lib/sanity';
@@ -36,7 +37,7 @@ export function GallerySection({ media }: { media?: SlideshowItem[] }) {
   }, [active, paused, count]);
 
   return (
-    <section id="gallery" className="content-width gallery-section" aria-labelledby="gallery-heading">
+    <RevealSection id="gallery" className="content-width gallery-section" aria-labelledby="gallery-heading">
       <div className="section-heading-row">
         <h2 id="gallery-heading">Gallery</h2>
         {count > 1 && (
@@ -66,6 +67,6 @@ export function GallerySection({ media }: { media?: SlideshowItem[] }) {
           {slide.caption && <figcaption>{slide.caption}</figcaption>}
         </figure>
       ) : <p className="page-state-card">Gallery media is currently unavailable.</p>}
-    </section>
+    </RevealSection>
   );
 }

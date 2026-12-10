@@ -1,3 +1,4 @@
+import { RevealSection } from '@/components/RevealSection';
 import { AnimatedCard } from '@/components/AnimatedCard';
 import { Quote } from 'lucide-react';
 import { getImageUrl } from '@/lib/sanity';
@@ -11,7 +12,7 @@ export function MessagesSection({ opinions }: MessagesSectionProps) {
   if (!opinions || opinions.length === 0) return null;
 
   return (
-    <section
+    <RevealSection
       className="messages-section"
       id="messages"
       aria-labelledby="messages-section-heading"
@@ -69,6 +70,6 @@ export function MessagesSection({ opinions }: MessagesSectionProps) {
               })}
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 }

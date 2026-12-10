@@ -1,3 +1,4 @@
+import { RevealSection } from '@/components/RevealSection';
 import { AnimatedCard } from '@/components/AnimatedCard';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText } from 'lucide-react';
@@ -14,7 +15,7 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
   const displayReports = annualReports ? annualReports.slice(0, 3) : [];
 
   return (
-    <section className="reports-section">
+    <RevealSection className="reports-section">
       <div className="content-width" id="reports">
         <div className="section-heading-row reports-heading">
           <div>
@@ -103,6 +104,6 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
           </div>
         )}
       </div>
-    </section>
+    </RevealSection>
   );
 }
