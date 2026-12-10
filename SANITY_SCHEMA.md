@@ -12,7 +12,7 @@
 ## 1. Design Principles & Conflict-Free Rules
 
 1. **Minimal & Non-Tech Friendly:**
-   - Static website copy (hero text, story section, initiatives, footer, SEO tags, campus address) stays in `web/` code — **not** in Sanity. Homepage impact-number labels are editable CMS fields as specified below.
+   - Static website copy (hero text, story section, footer, SEO tags, campus address) stays in `web/` code — **not** in Sanity. Homepage impact-number labels are editable CMS fields as specified below. The Initiatives section is a curated, ordered list of existing Event Reports.
    - Do **not** force `alt` text inputs on every image in Studio; `web/` derives accessible `alt` text from `title`, `name`, `caption`, or a sensible fallback.
    - Add clear `description` helper hints in Studio (e.g., `"Click Generate after typing the title"`, `"Drag to reorder members"`).
    - Add clean `preview` configs so editors see readable labels (e.g., `"March 2026"`, `"2025–26 • Current"`).
@@ -21,7 +21,7 @@
    - `studio/` edits only inside `studio/`.
    - `web/` edits only inside `web/`.
 4. **Singletons vs Collections:**
-   - Query singletons by fixed `_id`: `*[_id == "siteSettings"][0]`, `*[_id == "donationSettings"][0]`, `*[_id == "homePage"][0]`.
+   - Query singletons by fixed `_id`: `*[_id == "siteSettings"][0]`, `*[_id == "donationSettings"][0]`, `*[_id == "homePage"][0]`, `*[_id == "gallery"][0]`, and `*[_id == "initiatives"][0]`.
    - Let Sanity auto-generate `_id` for all collection documents (`coreTeam`, `eventReport`, `financialReport`, `annualReport`, `opinion`).
 5. **Images & Arrays:**
    - Always project `_key` for array items and use `_key` as React's `key`.
@@ -43,6 +43,8 @@
 | `siteSettings` | Admin toggles + Contact Us (email, phone, Instagram, YouTube) | `CogIcon` (`@sanity/icons/Cog`) |
 | `donationSettings` | Dynamic UPI QR code + Indian bank account details | `CreditCardIcon` (`@sanity/icons/CreditCard`) |
 | `homePage` | Standalone event photo/video slideshow + 3 dynamic impact numbers and editable labels | `HomeIcon` (`@sanity/icons/Home`) |
+| `gallery` | Ordered photo and video gallery | `ImageIcon` (`@sanity/icons/Image`) |
+| `initiatives` | Ordered selection of notable Event Reports | `StarIcon` (`@sanity/icons/Star`) |
 
 ### Document Collections (Auto `_id`)
 
@@ -61,6 +63,7 @@
 | --- | --- |
 | `bankAccount` | `donationSettings` |
 | `slideshowItem` | `homePage.slideshowMedia` |
+| `galleryItem` | `gallery.items` |
 | `eventHead` | Outside-core-team entries in `eventReport.eventHeads` |
 | `monthlyEventFinance` | `financialReport.events` |
 | `richText` | `eventReport.content`, `annualReport.content` |
@@ -118,6 +121,17 @@ Used for an event head or coordinator who is not in the core team.
 | `expense` | `number` | No | `rule.min(0)` — Amount in ₹; leave blank if the event did not have expenses |
 | `profit` | `number` | Yes | `rule.required()` — Net profit/surplus in ₹ (`revenue - expense`; can be `0` or negative) |
 
+### 3.6 `galleryItem` (`type: 'object'`)
+
+One ordered item in the Gallery singleton. Editors choose whether to add a photo or a video; the matching media field is shown. Videos use public links from YouTube, Vimeo, or a hosted MP4/WebM/Ogg file. Do not upload video files to Sanity.
+
+| Field | Sanity Type | Required | Studio Hint / Validation |
+| --- | --- | --- | --- |
+| `mediaType` | `string` | Yes | Radio choice: `photo` or `video`; defaults to `photo` |
+| `image` | `image` | For photos | Shown for photo items only; `options: { hotspot: true }`; required when `mediaType` is `photo` |
+| `videoUrl` | `url` | For videos | Shown for video items only; HTTPS YouTube, Vimeo, or MP4/WebM/Ogg URL; required and restricted to supported links |
+| `caption` | `string` | No | Optional short description shown with this gallery item |
+
 ---
 
 ## 4. Singleton Document Schemas (`studio/schemaTypes/documents/`)
@@ -164,6 +178,24 @@ Dynamic homepage event slideshow and charity impact numbers. Each impact number 
 
 > Tip for Studio UX: Put the six value and label fields inside an `"Impact Numbers"` `fieldset` so editors can update each figure and its title together.
 
+### 4.4 `gallery` (`_id: 'gallery'`)
+
+One simple Gallery page for photos and videos. Editors add a photo or paste a public video link for each item, then drag the list to choose its order. The Studio shows only the media field needed for the selected item type.
+
+| Field | Sanity Type | Required | Studio Hint / Validation |
+| --- | --- | --- | --- |
+| `items` | `array` | No | `of: [{ type: 'galleryItem' }]` — Add photos or supported video links; drag items to set their order |
+
+### 4.5 `initiatives` (`_id: 'initiatives'`)
+
+An ordered selection of notable events. Editors choose reports that already exist under Event Reports, then drag them into the order they should appear in the Initiatives section. Event content is not duplicated.
+
+| Field | Sanity Type | Required | Studio Hint / Validation |
+| --- | --- | --- | --- |
+| `featuredEvents` | `array` | No | `of: [{ type: 'reference', to: [{ type: 'eventReport' }] }]`, unique references — Choose existing Event Reports and drag to order them |
+
+> In Studio, create or update the event first under **Event Reports**, then open **Initiatives** and select it. The reference picker does not create new event reports.
+
 ---
 
 ## 5. Collection Document Schemas (`studio/schemaTypes/documents/`)
@@ -190,6 +222,8 @@ One document per year; `members[]` array supports drag-and-drop ordering directl
 | `members` | `array` | Yes | `of: [{ type: 'reference', to: [{ type: 'teamMember' }] }]`, `rule.required().min(1)` — Select members and drag to reorder |
 
 ### 5.3 `eventReport` (`type: 'document'`)
+
+Reports can be chosen in the `initiatives.featuredEvents` list. That list controls which notable events appear there and their order; no extra copy of an event report is needed.
 
 | Field | Sanity Type | Required | Studio Hint / Validation |
 | --- | --- | --- | --- |
@@ -252,13 +286,15 @@ Opinions by people shown as cards.
 ## 6. Studio Desk Structure Contract (`studio/structure.ts`)
 
 ```ts
-const SINGLETON_IDS = ['siteSettings', 'donationSettings', 'homePage']
+const SINGLETON_IDS = ['siteSettings', 'donationSettings', 'homePage', 'gallery', 'initiatives']
 ```
 
-1. Pin `siteSettings` (`documentId('siteSettings')`), `donationSettings` (`documentId('donationSettings')`), and `homePage` (`documentId('homePage')`) at the top with clear non-tech titles:
+1. Pin `siteSettings` (`documentId('siteSettings')`), `donationSettings` (`documentId('donationSettings')`), `homePage` (`documentId('homePage')`), `gallery` (`documentId('gallery')`), and `initiatives` (`documentId('initiatives')`) at the top with clear non-tech titles:
    - `Site & Contact Settings`
    - `Donation QR & Bank Details`
    - `Home Page (Slideshow & Numbers)`
+   - `Gallery`
+   - `Initiatives`
 2. Add `S.divider()`.
 3. List collections with friendly titles:
    - `Core Team` (`coreTeam`)
@@ -266,7 +302,7 @@ const SINGLETON_IDS = ['siteSettings', 'donationSettings', 'homePage']
    - `Monthly Financial Reports` (`financialReport`)
    - `Annual Reports (Blog)` (`annualReport`)
    - `People's Opinions` (`opinion`)
-4. Exclude `SINGLETON_IDS` from `newDocumentOptions` and generic `documentTypeListItems` so editors cannot accidentally create duplicate settings pages. Hide the helper `teamMember` type from global document creation; editors add members from a year's Core Team roster.
+4. Exclude `SINGLETON_IDS` from `newDocumentOptions` and generic `documentTypeListItems` so editors cannot accidentally create duplicate singleton documents. Hide the helper `teamMember` type from global document creation; editors add members from a year's Core Team roster.
 
 ---
 
@@ -343,6 +379,25 @@ export interface HomePageData {
   dialysisKitsDonated: number
 }
 
+export type GalleryItem =
+  | {
+      _key: string
+      mediaType: 'photo'
+      image: SanityImage
+      caption?: string
+    }
+  | {
+      _key: string
+      mediaType: 'video'
+      videoUrl: string
+      caption?: string
+    }
+
+export interface GalleryData {
+  _id: 'gallery'
+  items?: GalleryItem[]
+}
+
 export interface TeamMember {
   _type: 'teamMember'
   _key: string
@@ -381,6 +436,20 @@ export interface EventReportSummary {
 
 export interface EventReportDetail extends EventReportSummary {
   content: PortableTextBlock[]
+}
+
+export interface FeaturedEvent {
+  _key: string
+  _id: string
+  title: string
+  slug: string
+  eventDate: string
+  coverImage: SanityImage
+}
+
+export interface InitiativesData {
+  _id: 'initiatives'
+  featuredEvents?: FeaturedEvent[]
 }
 
 export interface MonthlyEventFinance {
@@ -467,6 +536,31 @@ export interface OpinionCard {
   foodPacketsDonated,
   dialysisKitsDonatedLabel,
   dialysisKitsDonated
+}
+
+// Gallery (Studio's drag-and-drop media order)
+*[_id == "gallery"][0]{
+  _id,
+  items[]{
+    _key,
+    mediaType,
+    caption,
+    videoUrl,
+    image{ ..., asset->{ _id, url, metadata { lqip, dimensions } } }
+  }
+}
+
+// Initiatives (selected Event Reports in the order set in Studio)
+*[_id == "initiatives"][0]{
+  _id,
+  featuredEvents[]{
+    _key,
+    "_id": @->_id,
+    "title": @->title,
+    "slug": @->slug.current,
+    "eventDate": @->eventDate,
+    "coverImage": @->coverImage{ ..., asset->{ _id, url, metadata { lqip, dimensions } } }
+  }
 }
 
 // Core Team (Newest year first; members preserve Studio drag-and-drop order)
