@@ -2095,6 +2095,19 @@ h2 em {
 }
 
 /* ===== Inner Pages Shared ===== */
+.home-return {
+  padding-top: 20px;
+}
+
+.home-return .back-link {
+  min-height: 32px;
+  margin: 0;
+}
+
+.home-return + .inner-page {
+  padding-top: 20px;
+}
+
 .inner-page {
   min-height: 75vh;
   padding: 56px 0 96px;
@@ -2768,6 +2781,7 @@ h2 em {
   }
 }
 
+.events-section,
 .core-members-section {
   padding-block: clamp(48px, 7vw, 96px);
 }

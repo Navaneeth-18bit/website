@@ -69,6 +69,12 @@ export const CORE_TEAMS_QUERY = `
   }
 `;
 
+export const EVENT_PREVIEW_QUERY = `
+  *[_type == "eventReport" && defined(slug.current)] | order(eventDate desc, _id asc)[0...3]{
+    _id, title, "slug": slug.current, eventDate, coverImage
+  }
+`;
+
 export const EVENT_REPORTS_LIST_QUERY = `
   *[_type == "eventReport"] | order(eventDate desc){
     _id,
