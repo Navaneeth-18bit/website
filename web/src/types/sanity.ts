@@ -55,7 +55,7 @@ export interface DonationSettings {
   bankAccount: BankAccount;
 }
 
-export type SlideshowItem =
+export type MediaItem =
   | {
       _key: string;
       mediaType: 'photo';
@@ -69,10 +69,17 @@ export type SlideshowItem =
       caption?: string;
     };
 
+export type SlideshowItem = MediaItem;
+export type GalleryItem = MediaItem;
+
+export interface GalleryData {
+  _id: string;
+  items?: GalleryItem[];
+}
+
 export interface HomePageData {
   _id: string;
   slideshowMedia?: SlideshowItem[];
-  galleryMedia?: SlideshowItem[];
   totalCharitySpentLabel?: string;
   totalCharitySpent: number;
   foodPacketsDonatedLabel?: string;

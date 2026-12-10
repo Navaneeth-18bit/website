@@ -1,5 +1,6 @@
 import { RevealSection } from '@/components/RevealSection';
 import { ArrowDownRight } from 'lucide-react';
+import { SiteLogo } from '@/components/SiteLogo';
 import { storyContent } from '@/data/siteContent';
 
 export function StorySection() {
@@ -9,11 +10,8 @@ export function StorySection() {
       id="what-thanal-means"
       aria-labelledby="what-thanal-means-heading"
     >
-      <div className="story-media">
-        <div className="story-image-frame story-art">
-          <img className="story-emblem" src="/thanal-story-logo.png" alt="Thanal MEC logo" />
-          <div className="story-caption">{storyContent.caption}</div>
-        </div>
+      <div className="story-media story-art">
+        <SiteLogo variant="story" />
       </div>
 
       <div className="story-copy">
