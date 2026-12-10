@@ -1,14 +1,3 @@
-export type InitiativeAccent = 'amber' | 'sage' | 'forest';
-
-export type Initiative = {
-  number: string;
-  title: string;
-  description: string;
-  accent: InitiativeAccent;
-  /** External website URL once the dedicated initiative site is live. */
-  externalUrl?: string;
-};
-
 export const storyContent = {
   eyebrow: 'Rooted at MEC · Since 2011',
   titlePrefix: 'What Thanal',
@@ -31,30 +20,6 @@ export const storyContent = {
     },
   ],
 } as const;
-
-export const initiatives: Initiative[] = [
-  {
-    number: '01',
-    title: 'One Day One Rupee',
-    description:
-      'Small, everyday giving that grows into a dependable safety net for someone who needs it.',
-    accent: 'amber',
-  },
-  {
-    number: '02',
-    title: 'Food Packet Distribution',
-    description:
-      'Turning shared meals into moments of dignity, warmth and human connection.',
-    accent: 'sage',
-  },
-  {
-    number: '03',
-    title: 'Pratheeksha',
-    description:
-      'Standing with dialysis patients and their families through difficult, ongoing treatment.',
-    accent: 'forest',
-  },
-];
 
 export const siteInfo = {
   name: 'thanal',

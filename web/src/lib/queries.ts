@@ -206,3 +206,17 @@ export const OPINIONS_QUERY = `
     photo{ ..., asset->{ _id, url, metadata { lqip, dimensions } } }
   }
 `;
+
+export const INITIATIVES_QUERY = `
+  *[_id == "initiatives"][0]{
+    _id,
+    "featuredEvents": featuredEvents[]->{
+      _id,
+      title,
+      "slug": slug.current,
+      eventDate,
+      coverImage{ ..., asset->{ _id, url, metadata { lqip, dimensions } } },
+      "excerpt": pt::text(content)
+    }
+  }
+`;

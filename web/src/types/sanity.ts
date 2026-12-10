@@ -161,6 +161,20 @@ export interface AnnualReportDetail extends AnnualReportSummary {
   content: PortableTextBlock[];
 }
 
+export interface InitiativeEvent {
+  _id: string;
+  title: string;
+  slug: string;
+  eventDate?: string;
+  coverImage?: SanityImage;
+  excerpt?: string;
+}
+
+export interface InitiativesData {
+  _id: string;
+  featuredEvents?: InitiativeEvent[];
+}
+
 export interface OpinionCard {
   _id: string;
   name: string;
