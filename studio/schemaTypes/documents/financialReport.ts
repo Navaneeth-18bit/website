@@ -1,5 +1,16 @@
 import {BarChartIcon} from '@sanity/icons/BarChart'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {
+  createCalculatedFinancialInput,
+  createManualOverrideInput,
+} from '../components/CalculatedFinancialInput'
+
+const grossRevenueInput = createCalculatedFinancialInput('grossRevenue')
+const grossExpenseInput = createCalculatedFinancialInput('grossExpense')
+const grossProfitInput = createCalculatedFinancialInput('grossProfit')
+const grossRevenueManualInput = createManualOverrideInput('grossRevenue')
+const grossExpenseManualInput = createManualOverrideInput('grossExpense')
+const grossProfitManualInput = createManualOverrideInput('grossProfit')
 
 const monthOptions = [
   {title: 'January (1)', value: 1},
@@ -87,35 +98,68 @@ export const financialReport = defineType({
       title: 'Gross revenue (₹)',
       type: 'number',
       fieldset: 'totals',
-      validation: (rule) => rule.required().min(0),
+      validation: (rule) => rule.min(0),
+      components: {input: grossRevenueInput},
+      description:
+        'Calculated from the event entries below. Use the manual option to enter a different amount.',
     }),
     defineField({
       name: 'grossExpense',
       title: 'Gross expense (₹)',
       type: 'number',
       fieldset: 'totals',
-      validation: (rule) => rule.required().min(0),
+      validation: (rule) => rule.min(0),
+      components: {input: grossExpenseInput},
+      description:
+        'Calculated from the event entries below. Use the manual option to enter a different amount.',
     }),
     defineField({
       name: 'grossProfit',
       title: 'Gross profit (₹)',
       type: 'number',
       fieldset: 'totals',
-      validation: (rule) => rule.required(),
+      components: {input: grossProfitInput},
+      description:
+        'Calculated as gross revenue minus gross expense unless you use the manual option.',
     }),
     defineField({
       name: 'closingBalanceInAccount',
       title: 'Closing bank balance (₹)',
       type: 'number',
       fieldset: 'balances',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'closingBalanceInHand',
       title: 'Closing cash-in-hand balance (₹)',
       type: 'number',
       fieldset: 'balances',
-      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'grossRevenueManual',
+      title: 'Enter revenue total manually',
+      type: 'boolean',
+      initialValue: false,
+      components: {input: grossRevenueManualInput},
+      description:
+        'Turn on to enter and keep a manual revenue total. Turn off to calculate it from events.',
+    }),
+    defineField({
+      name: 'grossExpenseManual',
+      title: 'Enter expense total manually',
+      type: 'boolean',
+      initialValue: false,
+      components: {input: grossExpenseManualInput},
+      description:
+        'Turn on to enter and keep a manual expense total. Turn off to calculate it from events.',
+    }),
+    defineField({
+      name: 'grossProfitManual',
+      title: 'Enter profit total manually',
+      type: 'boolean',
+      initialValue: false,
+      components: {input: grossProfitManualInput},
+      description:
+        'Turn on to enter and keep a manual profit total. Turn off to calculate it from events.',
     }),
   ],
   orderings: [

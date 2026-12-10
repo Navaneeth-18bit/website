@@ -11,7 +11,6 @@ export const annualReport = defineType({
       name: 'title',
       title: 'Report title',
       type: 'string',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
@@ -25,14 +24,12 @@ export const annualReport = defineType({
       name: 'year',
       title: 'Academic year',
       type: 'string',
-      validation: (rule) => rule.required(),
       description: 'For example, 2024–25.',
     }),
     defineField({
       name: 'publishedAt',
       title: 'Publication date',
       type: 'date',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'coverImage',
@@ -52,7 +49,6 @@ export const annualReport = defineType({
       name: 'content',
       title: 'Full report content',
       type: 'richText',
-      validation: (rule) => rule.required(),
       description:
         'Write the report and add photos. You can format text, headings, lists and links.',
     }),

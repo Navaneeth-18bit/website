@@ -26,7 +26,6 @@ export const eventReport = defineType({
       title: 'Event name',
       type: 'string',
       fieldset: 'details',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
@@ -42,7 +41,6 @@ export const eventReport = defineType({
       title: 'Event date',
       type: 'date',
       fieldset: 'details',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'coverImage',
@@ -50,7 +48,6 @@ export const eventReport = defineType({
       type: 'image',
       fieldset: 'details',
       options: {hotspot: true},
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'eventHeads',
@@ -88,7 +85,6 @@ export const eventReport = defineType({
       title: 'Profit or surplus (₹)',
       type: 'number',
       fieldset: 'financials',
-      validation: (rule) => rule.required(),
       description: 'Net amount after expenses. This can be zero or a negative amount.',
     }),
     defineField({
@@ -96,7 +92,6 @@ export const eventReport = defineType({
       title: 'Event report and photos',
       type: 'richText',
       fieldset: 'writeup',
-      validation: (rule) => rule.required(),
       description:
         'Write the report and add photos. You can format text, headings, lists and links.',
     }),

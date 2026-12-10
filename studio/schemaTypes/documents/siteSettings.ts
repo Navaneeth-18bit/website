@@ -18,7 +18,6 @@ export const siteSettings = defineType({
       type: 'string',
       fieldset: 'branding',
       initialValue: 'Thanal MEC',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'primaryLogo',
@@ -78,7 +77,7 @@ export const siteSettings = defineType({
       title: 'Contact email',
       type: 'string',
       fieldset: 'contact',
-      validation: (rule) => rule.required().email(),
+      validation: (rule) => rule.email(),
       description: 'For example, thanal@mec.ac.in.',
     }),
     defineField({
@@ -86,7 +85,6 @@ export const siteSettings = defineType({
       title: 'Contact phone number',
       type: 'string',
       fieldset: 'contact',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'instagramUrl',
