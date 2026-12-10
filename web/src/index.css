@@ -2095,6 +2095,19 @@ h2 em {
 }
 
 /* ===== Inner Pages Shared ===== */
+.home-return {
+  padding-top: 20px;
+}
+
+.home-return .back-link {
+  min-height: 32px;
+  margin: 0;
+}
+
+.home-return + .inner-page {
+  padding-top: 20px;
+}
+
 .inner-page {
   min-height: 75vh;
   padding: 56px 0 96px;
@@ -2229,7 +2242,10 @@ h2 em {
 }
 
 .team-photo-wrap {
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 1;
+  width: min(68%, 168px);
+  margin: 22px auto 0;
+  border-radius: 50%;
   background: #dde5d5;
   overflow: hidden;
 }
@@ -2252,6 +2268,7 @@ h2 em {
 
 .team-card-body {
   padding: 18px 20px 20px;
+  text-align: center;
 }
 
 .team-card-body h3 {
@@ -2762,4 +2779,9 @@ h2 em {
     align-items: flex-start;
     gap: 10px;
   }
+}
+
+.events-section,
+.core-members-section {
+  padding-block: clamp(48px, 7vw, 96px);
 }

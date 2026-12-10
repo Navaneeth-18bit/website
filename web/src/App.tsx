@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { House } from 'lucide-react';
 import { DonationModal } from '@/components/DonationModal';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -28,11 +29,19 @@ function ScrollManager() {
 
 function AppShell() {
   const [donationOpen, setDonationOpen] = useState(false);
+  const { pathname } = useLocation();
 
   return (
     <div className="site-shell">
       <ScrollManager />
       <Header onDonateClick={() => setDonationOpen(true)} />
+      {pathname !== '/' && (
+        <div className="content-width home-return">
+          <Link to="/" className="back-link">
+            <House size={15} aria-hidden="true" /> Home
+          </Link>
+        </div>
+      )}
 
       <Routes>
         <Route path="/" element={<HomePage onDonateClick={() => setDonationOpen(true)} />} />

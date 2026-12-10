@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { siteInfo } from '@/data/siteContent';
 import { SiteLogo } from '@/components/SiteLogo';
@@ -100,18 +100,15 @@ export function Header({ onDonateClick }: HeaderProps) {
           >
             Initiatives
           </a>
-          <NavLink to="/events" className={({ isActive }) => (isActive ? 'nav-active' : undefined)}>
+          <a href="/#events" onClick={handleSectionClick('events')}>
             Events
-          </NavLink>
+          </a>
           <a href="/#reports" onClick={handleSectionClick('reports')}>
             Reports
           </a>
-          <NavLink
-            to="/core-team"
-            className={({ isActive }) => (isActive ? 'nav-active' : undefined)}
-          >
+          <a href="/#core-members" onClick={handleSectionClick('core-members')}>
             Core Members
-          </NavLink>
+          </a>
           <a href="/#contact" onClick={handleSectionClick('contact')}>
             Contact
           </a>

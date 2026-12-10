@@ -1,5 +1,4 @@
 import { ArrowUpRight, Instagram, Mail, Phone, Youtube } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { SiteLogo } from '@/components/SiteLogo';
 import { useSiteData } from '@/lib/useSanityData';
 
@@ -23,8 +22,8 @@ export function Footer() {
       </div>
 
       <nav className="footer-nav" aria-label="Footer navigation">
-        <Link to="/core-team">Core Team</Link>
-        <Link to="/events">Events</Link>
+        <a href="/#core-members">Core Team</a>
+        <a href="/#events">Events</a>
         <a href="/#reports">Reports</a>
         {email ? (
           <a href={`mailto:${email}`} aria-label={`Email ${email}`}>
