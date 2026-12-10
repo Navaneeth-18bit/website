@@ -503,28 +503,19 @@ h2 em {
   }
 }
 
-/* ===== Impact strip (double-wave sage band) ===== */
+/* ===== Impact strip (post-hero statistics) ===== */
 .impact-strip {
-  background: var(--sage-band);
+  background: #28473e;
   color: #f4efe2;
-  padding: 36px 0 112px;
+  margin-top: 0;
+  padding: 0 0 52px;
   position: relative;
   z-index: 3;
 }
 
-.impact-wave-top {
-  height: 76px;
-  left: 0;
-  overflow: hidden;
-  pointer-events: none;
-  position: absolute;
-  right: 0;
-  top: -75px;
-}
-
 .impact-wave-bottom {
   bottom: -1px;
-  height: 76px;
+  height: 50px;
   left: 0;
   overflow: hidden;
   pointer-events: none;
@@ -532,15 +523,10 @@ h2 em {
   right: 0;
 }
 
-.impact-wave-top svg,
 .impact-wave-bottom svg {
   display: block;
   height: 100%;
   width: 100%;
-}
-
-.impact-wave-top path {
-  fill: var(--sage-band);
 }
 
 .impact-wave-bottom path {
@@ -548,9 +534,9 @@ h2 em {
 }
 
 .impact-inner {
-  align-items: start;
+  align-items: stretch;
   display: grid;
-  gap: 36px;
+  gap: 0;
   grid-template-columns: repeat(3, 1fr);
   position: relative;
   z-index: 2;
@@ -560,9 +546,19 @@ h2 em {
   align-items: center;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
   padding: 0 12px;
   text-align: center;
+}
+
+.impact-stat + .impact-stat {
+  border-left: 1px solid #ffffff26;
+}
+
+.stat-number {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
 }
 
 .impact-icon {
@@ -573,7 +569,8 @@ h2 em {
 
 .stat-title {
   color: #f4efe2;
-  font-size: 19px;
+  max-width: 17ch;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.35;
@@ -1569,11 +1566,7 @@ h2 em {
     width: calc(100% - 40px);
   }
 
-  .impact-inner {
-    gap: 24px;
-  }
-
-  .stat-title {
+.stat-title {
     font-size: 17px;
   }
 }
@@ -1640,12 +1633,7 @@ h2 em {
   }
 
   .impact-strip {
-    padding: 28px 0 96px;
-  }
-
-  .impact-wave-top {
-    height: 58px;
-    top: -57px;
+    padding: 0 0 60px;
   }
 
   .impact-wave-bottom {
@@ -1655,6 +1643,10 @@ h2 em {
   .impact-inner {
     gap: 30px;
     grid-template-columns: 1fr;
+  }
+
+  .impact-stat + .impact-stat {
+    border-left: 0;
   }
 
   .story-section,
@@ -1774,12 +1766,7 @@ h2 em {
   }
 
   .impact-strip {
-    padding: 24px 0 84px;
-  }
-
-  .impact-wave-top {
-    height: 46px;
-    top: -45px;
+    padding: 0 0 48px;
   }
 
   .impact-wave-bottom {
