@@ -1,4 +1,5 @@
-﻿import { ArrowRight } from 'lucide-react';
+import { AnimatedCard } from '@/components/AnimatedCard';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { formatEventDate } from '@/lib/formatters';
 import { EVENT_PREVIEW_QUERY } from '@/lib/queries';
@@ -24,7 +25,7 @@ export function EventsSection() {
           {events.map((event) => {
             const cover = getImageUrl(event.coverImage, { width: 900, height: 600, fit: 'crop' });
             return (
-              <article className="event-card" key={event._id}>
+              <AnimatedCard className="event-card" key={event._id}>
                 <Link className="event-card-link" to={`/events/${event.slug}`}>
                   <div className="event-card-image">
                     {cover ? <img src={cover} alt="" loading="lazy" /> : <div className="event-card-image-fallback" />}
@@ -36,7 +37,7 @@ export function EventsSection() {
                   </div>
                   <div className="event-card-body"><h3>{event.title}</h3></div>
                 </Link>
-              </article>
+              </AnimatedCard>
             );
           })}
         </div>

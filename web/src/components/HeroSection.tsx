@@ -1,3 +1,4 @@
+import { DonateButton } from '@/components/DonateButton';
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { parseVideoUrl } from '@/lib/formatters';
@@ -150,9 +151,9 @@ export function HeroSection({ slideshowMedia, onDonateClick }: HeroSectionProps)
               since 2011.
             </p>
             {donationsEnabled ? (
-              <button type="button" className="hero-cta-pill" onClick={onDonateClick}>
+              <DonateButton className="hero-cta-pill" onClick={onDonateClick}>
                 Join the Movement
-              </button>
+              </DonateButton>
             ) : (
               <a className="hero-cta-pill" href="#what-thanal-means">
                 Discover Thanal

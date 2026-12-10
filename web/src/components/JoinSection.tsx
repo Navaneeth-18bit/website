@@ -1,3 +1,4 @@
+import { DonateButton } from '@/components/DonateButton';
 import { ArrowRight, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '@/lib/useSanityData';
@@ -30,9 +31,9 @@ export function JoinSection({ onDonateClick }: JoinSectionProps) {
             are, and join a growing circle of people who care.
           </p>
           {donationsEnabled ? (
-            <button type="button" className="button button-amber" onClick={onDonateClick}>
-              Join the movement <ArrowRight size={17} />
-            </button>
+            <DonateButton className="button button-amber" onClick={onDonateClick}>
+              Join the movement
+            </DonateButton>
           ) : (
             <Link to="/events" className="button button-amber">
               Explore our events <ArrowRight size={17} />
