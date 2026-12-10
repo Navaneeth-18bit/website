@@ -1,3 +1,4 @@
+import { CardLink } from '@/components/CardLink';
 import { RevealSection } from '@/components/RevealSection';
 import { AnimatedCard } from '@/components/AnimatedCard';
 import { ArrowRight } from 'lucide-react';
@@ -27,7 +28,7 @@ export function EventsSection() {
             const cover = getImageUrl(event.coverImage, { width: 900, height: 600, fit: 'crop' });
             return (
               <AnimatedCard className="event-card" key={event._id}>
-                <Link className="event-card-link" to={`/events/${event.slug}`}>
+                <CardLink title={event.title} className="event-card-link" to={`/events/${event.slug}`}>
                   <div className="event-card-image">
                     {cover ? <img src={cover} alt="" loading="lazy" /> : <div className="event-card-image-fallback" />}
                     {event.eventDate && (
@@ -37,7 +38,7 @@ export function EventsSection() {
                     )}
                   </div>
                   <div className="event-card-body"><h3>{event.title}</h3></div>
-                </Link>
+                </CardLink>
               </AnimatedCard>
             );
           })}

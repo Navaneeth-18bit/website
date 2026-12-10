@@ -1,6 +1,7 @@
+import { CardLink } from '@/components/CardLink';
 import { AnimatedCard } from '@/components/AnimatedCard';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, BarChart3, BookOpen, FileText } from 'lucide-react';
 import { formatEventDate, formatINR, formatMonthName, formatMonthYear } from '@/lib/formatters';
 import { ANNUAL_REPORTS_LIST_QUERY, FINANCIAL_REPORTS_QUERY } from '@/lib/queries';
@@ -130,7 +131,7 @@ export function ReportsPage() {
                 });
                 return (
                   <AnimatedCard className="report-card" key={report._id}>
-                    <Link to={`/reports/annual/${report.slug}`} className="report-card-link">
+                    <CardLink title={report.title} to={`/reports/annual/${report.slug}`} className="report-card-link">
                       <div
                         className="report-cover"
                         style={
@@ -166,7 +167,7 @@ export function ReportsPage() {
                           </span>
                         </div>
                       </div>
-                    </Link>
+                    </CardLink>
                   </AnimatedCard>
                 );
               })}

@@ -1,3 +1,4 @@
+import { CardLink } from '@/components/CardLink';
 import { RevealSection } from '@/components/RevealSection';
 import { AnimatedCard } from '@/components/AnimatedCard';
 import { Link } from 'react-router-dom';
@@ -63,7 +64,7 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
                   className={`report-card ${index === 0 ? 'featured-report' : ''}`}
                   key={report._id}
                 >
-                  <Link to={`/reports/annual/${report.slug}`} className="report-card-link">
+                  <CardLink title={report.title} to={`/reports/annual/${report.slug}`} className="report-card-link">
                     <div
                       className="report-cover"
                       style={
@@ -97,7 +98,7 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
                         </span>
                       </div>
                     </div>
-                  </Link>
+                  </CardLink>
                 </AnimatedCard>
               );
             })}

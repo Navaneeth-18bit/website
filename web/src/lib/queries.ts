@@ -35,13 +35,25 @@ export const HOME_PAGE_QUERY = `
       caption,
       image{ ..., asset->{ _id, url, metadata { lqip, dimensions } } }
     },
-    galleryMedia[]{ _key, mediaType, videoUrl, caption, image },
     totalCharitySpentLabel,
     totalCharitySpent,
     foodPacketsDonatedLabel,
     foodPacketsDonated,
     dialysisKitsDonatedLabel,
     dialysisKitsDonated
+  }
+`;
+
+export const GALLERY_QUERY = `
+  *[_type == "gallery"] | order(_updatedAt desc)[0]{
+    _id,
+    items[]{
+      _key,
+      mediaType,
+      videoUrl,
+      caption,
+      image{ ..., asset->{ _id, url, metadata { lqip, dimensions } } }
+    }
   }
 `;
 
