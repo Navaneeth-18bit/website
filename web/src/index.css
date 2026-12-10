@@ -611,39 +611,16 @@ h2 em {
 
 .story-art {
   align-items: center;
-  background:
-    radial-gradient(circle at 70% 28%, rgba(240, 195, 107, 0.75), transparent 24%),
-    linear-gradient(145deg, #78907a, #27483a 62%, #183c32);
+  background: #e4e4e4;
   display: flex;
   height: 500px;
   justify-content: center;
 }
 
-.story-art::before,
-.story-art::after {
-  border: 1px solid rgba(255, 250, 240, 0.28);
-  border-radius: 50%;
-  content: '';
-  height: 62%;
-  position: absolute;
-  transform: rotate(-28deg);
-  width: 70%;
-}
-
-.story-art::after {
-  height: 48%;
-  transform: rotate(32deg);
-  width: 82%;
-}
-
-.story-art-mark {
-  color: rgba(255, 250, 240, 0.86);
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(150px, 20vw, 280px);
-  font-weight: 500;
-  line-height: 1;
-  position: relative;
-  z-index: 1;
+.story-emblem {
+  height: 72%;
+  object-fit: contain;
+  width: 84%;
 }
 
 .story-caption {
