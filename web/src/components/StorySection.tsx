@@ -9,8 +9,8 @@ export function StorySection() {
       aria-labelledby="what-thanal-means-heading"
     >
       <div className="story-media">
-        <div className="story-image-frame story-art" aria-label={storyContent.caption}>
-          <span className="story-art-mark" aria-hidden="true">T</span>
+        <div className="story-image-frame story-art">
+          <img className="story-emblem" src="/thanal-story-logo.png" alt="Thanal MEC logo" />
           <div className="story-caption">{storyContent.caption}</div>
         </div>
       </div>

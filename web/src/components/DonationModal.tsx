@@ -56,7 +56,7 @@ export function DonationModal({ open, onClose }: DonationModalProps) {
   const upiDeepLink = upiId
     ? `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(
         bank?.accountHolderName || 'Thanal MEC',
-      )}${isValidAmount ? `&am=${numericAmount}` : ''}&cu=INR`
+      )}${isValidAmount ? `&am=${numericAmount}` : ''}&cu=INR&tn=THANAL+DONATIONS`
     : null;
 
   const copyValue = async (key: string, value: string) => {

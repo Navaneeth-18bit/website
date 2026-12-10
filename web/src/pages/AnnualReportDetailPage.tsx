@@ -18,7 +18,7 @@ export function AnnualReportDetailPage() {
   const coverUrl = getImageUrl(report?.coverImage, { width: 1500 });
 
   return (
-    <main className="inner-page" id="top">
+    <main className="inner-page report-view" id="top">
       <div className="content-width detail-container">
         <Link to="/reports" className="back-link">
           <ArrowLeft size={16} /> Back to Reports
