@@ -44,19 +44,28 @@ export const HOME_PAGE_QUERY = `
   }
 `;
 
+const TEAM_MEMBER_FIELDS = `{
+      _key,
+      "_id": coalesce(@->_id, _key),
+      "name": coalesce(@->name, name),
+      "position": coalesce(@->position, position),
+      "photo": coalesce(@->photo, photo){ ..., asset->{ _id, url, metadata { lqip, dimensions } } }
+    }`;
+
+export const CORE_TEAM_PREVIEW_QUERY = `
+  *[_type == "coreTeam"] | order(coalesce(isCurrent, false) desc, startYear desc)[0]{
+    year,
+    "members": members[0...4]${TEAM_MEMBER_FIELDS}
+  }
+`;
+
 export const CORE_TEAMS_QUERY = `
   *[_type == "coreTeam"] | order(startYear desc){
     _id,
     year,
     startYear,
     isCurrent,
-    members[]{
-      _key,
-      "_id": coalesce(@->_id, _key),
-      "name": coalesce(@->name, name),
-      "position": coalesce(@->position, position),
-      "photo": coalesce(@->photo, photo){ ..., asset->{ _id, url, metadata { lqip, dimensions } } }
-    }
+    members[]${TEAM_MEMBER_FIELDS}
   }
 `;
 

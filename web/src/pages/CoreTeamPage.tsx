@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Users } from 'lucide-react';
 import { CORE_TEAMS_QUERY } from '@/lib/queries';
-import { getImageUrl } from '@/lib/sanity';
+import { TeamGrid } from '@/components/TeamGrid';
 import { useSanityQuery } from '@/lib/useSanityData';
 import type { CoreTeamYear } from '@/types/sanity';
 
@@ -78,32 +78,7 @@ export function CoreTeamPage() {
             </div>
 
             {activeTeam.members && activeTeam.members.length > 0 ? (
-              <div className="team-grid">
-                {activeTeam.members.map((member, index) => {
-                  const photoUrl = getImageUrl(member.photo, {
-                    width: 600,
-                    height: 700,
-                    fit: 'crop',
-                  });
-                  return (
-                    <article className="team-card" key={`${member._id}-${index}`}>
-                      <div className="team-photo-wrap">
-                        {photoUrl ? (
-                          <img src={photoUrl} alt={member.name} loading="lazy" />
-                        ) : (
-                          <div className="team-photo-fallback" aria-hidden="true">
-                            {member.name.charAt(0).toUpperCase()}
-                          </div>
-                        )}
-                      </div>
-                      <div className="team-card-body">
-                        <h3>{member.name}</h3>
-                        <p>{member.position}</p>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+              <TeamGrid members={activeTeam.members} />
             ) : (
               <div className="page-state-card">No members added for {activeTeam.year} yet.</div>
             )}

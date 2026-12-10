@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { CoreMembersSection } from '@/components/CoreMembersSection';
 import { ContactSection } from '@/components/ContactSection';
 import { HeroSection } from '@/components/HeroSection';
 import { ImpactSection } from '@/components/ImpactSection';
@@ -54,6 +55,7 @@ export function HomePage({ onDonateClick }: HomePageProps) {
       <StorySection />
       <MessagesSection opinions={opinions} />
       <InitiativesSection onSelectInitiative={handlePrefillContact} />
+      <CoreMembersSection />
       <ReportsSection
         annualReports={annualReports}
         loading={reportsLoading}

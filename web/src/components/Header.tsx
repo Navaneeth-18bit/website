@@ -106,12 +106,9 @@ export function Header({ onDonateClick }: HeaderProps) {
           <a href="/#reports" onClick={handleSectionClick('reports')}>
             Reports
           </a>
-          <NavLink
-            to="/core-team"
-            className={({ isActive }) => (isActive ? 'nav-active' : undefined)}
-          >
+          <a href="/#core-members" onClick={handleSectionClick('core-members')}>
             Core Members
-          </NavLink>
+          </a>
           <a href="/#contact" onClick={handleSectionClick('contact')}>
             Contact
           </a>

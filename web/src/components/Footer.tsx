@@ -23,7 +23,7 @@ export function Footer() {
       </div>
 
       <nav className="footer-nav" aria-label="Footer navigation">
-        <Link to="/core-team">Core Team</Link>
+        <a href="/#core-members">Core Team</a>
         <Link to="/events">Events</Link>
         <a href="/#reports">Reports</a>
         {email ? (
