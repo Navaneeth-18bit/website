@@ -3870,3 +3870,164 @@ h2 em {
     padding-right: 16px;
   }
 }
+.review-tree {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 97.5svh);
+  margin-inline: auto;
+}
+
+.review-tree > img { display: block; width: 100%; height: auto; }
+.branch-review { position: absolute; transform: translate(-22px, -22px); }
+.branch-review:hover { z-index: 2; }
+.branch-review[data-open="true"] { z-index: 3; }
+
+.branch-badge, .review-pages button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff8e8;
+  border-radius: 50%;
+  background: var(--forest);
+  color: white;
+  box-shadow: 0 2px 8px #17392d40;
+  cursor: pointer;
+}
+.branch-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  grid-template-columns: 40px 0fr;
+  align-items: center;
+  width: auto;
+  height: 44px;
+  max-width: 220px;
+  padding: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--forest);
+  font-weight: 700;
+  overflow: hidden;
+  transition: grid-template-columns 320ms cubic-bezier(.22,.7,.3,1);
+}
+.branch-review:hover .branch-badge,
+.branch-review[data-open="true"] .branch-badge,
+.branch-badge:focus-visible {
+  grid-template-columns: 40px 1fr;
+}
+.branch-badge-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.branch-badge-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.branch-badge-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.8125rem;
+  line-height: 1;
+  opacity: 0;
+  padding: 0;
+  transition: opacity 220ms ease, padding 320ms cubic-bezier(.22,.7,.3,1);
+}
+.branch-review:hover .branch-badge-name,
+.branch-review[data-open="true"] .branch-badge-name,
+.branch-badge:focus-visible .branch-badge-name {
+  opacity: 1;
+  padding: 0 12px 0 8px;
+}
+.branch-badge img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .review-tree[data-entered="false"] .branch-badge {
+    opacity: 0;
+    transform: scale(.75);
+  }
+  .review-tree[data-entered="true"] .branch-badge {
+    animation: branch-badge-arrive 460ms cubic-bezier(.2,.7,.25,1) var(--badge-delay) both;
+  }
+  .review-tree .branch-badge:focus-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes branch-badge-arrive {
+    from { opacity: 0; transform: scale(.75); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+.branch-message {
+  --panel-width: min(320px, 92cqw);
+  --panel-left: clamp(calc(30px - var(--branch-x)), calc(22px - var(--panel-width) / 2), calc(100cqw - var(--branch-x) - var(--panel-width) + 14px));
+  position: absolute;
+  top: 22px;
+  left: var(--panel-left);
+  width: var(--panel-width);
+  box-sizing: border-box;
+  max-height: min(260px, 38svh);
+  overflow: auto;
+  padding: 32px 22px 20px;
+  border: 1px solid #d6ddce;
+  border-radius: 18px;
+  background: #fffdf6;
+  color: var(--forest);
+  box-shadow: 0 12px 32px #183c3229, 0 2px 6px #183c3210;
+  overflow-wrap: anywhere;
+}
+.branch-message strong { display: block; font-size: 1rem; line-height: 1.3; }
+.branch-message small { display: block; margin-top: 3px; color: #53695c; }
+.branch-message blockquote {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.review-pages { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; }
+.review-pages button:disabled { opacity: .4; cursor: default; }
+
+.branch-message { visibility: hidden; pointer-events: none; }
+.branch-review[data-open="true"] .branch-message { visibility: visible; pointer-events: auto; }
+.branch-message .review-sheen {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.branch-message-copy { position: relative; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .branch-message {
+    clip-path: inset(0 100% 0 0 round 18px);
+    opacity: 0;
+    transition: clip-path 320ms cubic-bezier(.22,.7,.3,1), opacity 220ms ease, visibility 0s 320ms;
+  }
+  .branch-review[data-open="true"] .branch-message {
+    clip-path: inset(0 0 0 0 round 18px);
+    opacity: 1;
+    transition: clip-path 320ms cubic-bezier(.22,.7,.3,1), opacity 220ms ease-out, visibility 0s;
+  }
+  .branch-message-copy {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 100ms ease, transform 180ms ease;
+  }
+  .branch-review[data-open="true"] .branch-message-copy {
+    opacity: 1;
+    transform: none;
+    transition: opacity 300ms ease 100ms, transform 340ms ease-out 100ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-sheen { display: none; }
+  .branch-badge, .branch-badge-name { transition: none; }
+}
