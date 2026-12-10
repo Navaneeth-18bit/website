@@ -3041,12 +3041,32 @@ h2 em {
     min-height: min(720px, 100svh);
   }
 
-  .hero-slide-controls > button {
+  .hero-slide-controls,
+  .hero-slide-indicators {
+    gap: 0;
+  }
+
+  .hero-slide-controls > button,
+  .hero-slide-controls > button:hover {
+    background: transparent;
+    border: 0;
     height: 44px;
     width: 44px;
   }
 
-  .hero-slide-indicators button {
+  .hero-slide-controls > button svg {
+    box-sizing: content-box;
+    width: 12px;
+    height: 12px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(16, 45, 38, 0.55);
+  }
+
+  .hero-slide-indicators button,
+  .hero-slide-indicators button.active {
+    background: transparent;
     min-height: 24px;
     min-width: 24px;
     position: relative;
@@ -3056,17 +3076,17 @@ h2 em {
     background: rgba(247, 242, 228, 0.45);
     border-radius: 10px;
     content: '';
-    height: 6px;
+    height: 4px;
     left: 50%;
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 6px;
+    width: 4px;
   }
 
   .hero-slide-indicators button.active::before {
     background: #f7f2e4;
-    width: 22px;
+    width: 12px;
   }
 
   .year-pill,
