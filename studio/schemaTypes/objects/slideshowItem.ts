@@ -17,7 +17,6 @@ export const slideshowItem = defineType({
         layout: 'radio',
       },
       initialValue: 'photo',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'image',
