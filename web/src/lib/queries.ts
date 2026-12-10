@@ -35,6 +35,7 @@ export const HOME_PAGE_QUERY = `
       caption,
       image{ ..., asset->{ _id, url, metadata { lqip, dimensions } } }
     },
+    galleryMedia[]{ _key, mediaType, videoUrl, caption, image },
     totalCharitySpentLabel,
     totalCharitySpent,
     foodPacketsDonatedLabel,

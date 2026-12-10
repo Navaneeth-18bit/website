@@ -100,6 +100,9 @@ export function Header({ onDonateClick }: HeaderProps) {
           >
             Initiatives
           </a>
+          <a href="/#gallery" onClick={handleSectionClick('gallery')}>
+            Gallery
+          </a>
           <a href="/#events" onClick={handleSectionClick('events')}>
             Events
           </a>
