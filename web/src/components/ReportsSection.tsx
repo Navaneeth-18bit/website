@@ -13,8 +13,8 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
   const displayReports = annualReports ? annualReports.slice(0, 3) : [];
 
   return (
-    <section className="reports-section" id="reports">
-      <div className="content-width">
+    <section className="reports-section">
+      <div className="content-width" id="reports">
         <div className="section-heading-row reports-heading">
           <div>
             <p className="eyebrow">
