@@ -39,23 +39,13 @@ export function ImpactSection({ homePage }: ImpactSectionProps) {
     },
   ];
 
-  const availableStats = stats.filter((stat) => stat.value !== null);
-
-  if (availableStats.length === 0) return null;
-
   return (
     <section className="impact-strip" id="impact" aria-label="Our impact">
-      <div className="impact-wave-top" aria-hidden="true">
-        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-          <path d="M0,48 C260,-6 620,66 960,40 C1180,23 1320,16 1440,32 L1440,90 L0,90 Z" />
-        </svg>
-      </div>
-
       <div className="impact-inner content-width">
-        {availableStats.map((stat) => (
+        {stats.map((stat) => (
           <div className="impact-stat" key={stat.id}>
             {stat.icon}
-            <strong className="stat-number">{stat.value}</strong>
+            <strong className="stat-number">{stat.value ?? <span aria-label="Figure unavailable">—</span>}</strong>
             <p className="stat-title">{stat.label}</p>
           </div>
         ))}
@@ -63,7 +53,7 @@ export function ImpactSection({ homePage }: ImpactSectionProps) {
 
       <div className="impact-wave-bottom" aria-hidden="true">
         <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-          <path d="M0,46 C340,74 680,14 1080,26 C1260,32 1360,44 1440,52 L1440,90 L0,90 Z" />
+          <path d="M0,88 C280,48 490,-12 725,8 S1190,76 1440,65 L1440,90 L0,90 Z" />
         </svg>
       </div>
     </section>
