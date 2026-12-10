@@ -1735,11 +1735,15 @@ h2 em {
   }
 
   .initiative-card {
-    flex-basis: 100%;
+    flex-basis: 90%;
   }
 
-  .card-image {
-    height: 250px;
+  .initiative-card .card-image {
+    height: 225px;
+  }
+
+  .initiative-card .card-body {
+    padding: 25.2px 24.3px 27.9px;
   }
 
   .reports-section {
