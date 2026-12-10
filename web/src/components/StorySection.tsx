@@ -1,9 +1,14 @@
 import { RevealSection } from '@/components/RevealSection';
+import GlareHover from '@/components/GlareHover';
+import { useRef } from 'react';
+import { useInView } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import { SiteLogo } from '@/components/SiteLogo';
 import { storyContent } from '@/data/siteContent';
 
 export function StorySection() {
+  const logoRef = useRef<HTMLDivElement>(null);
+  const logoVisible = useInView(logoRef, { once: true, amount: 0.25 });
   return (
     <RevealSection
       className="story-section content-width"
@@ -11,7 +16,12 @@ export function StorySection() {
       aria-labelledby="what-thanal-means-heading"
     >
       <div className="story-media story-art">
-        <SiteLogo variant="story" />
+        <div ref={logoRef} className="story-logo-wrap" data-visible={logoVisible}>
+          <SiteLogo variant="story" />
+          <GlareHover className="story-logo-reflection" width="100%" height="100%"
+            borderRadius="50%" glareColor="#fff6d8" glareOpacity={0.55}
+            transitionDuration={950} mode="click" rimGlint={false} intro />
+        </div>
       </div>
 
       <div className="story-copy">
