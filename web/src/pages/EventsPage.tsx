@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { CardLink } from '@/components/CardLink';
+import { AnimatedCard } from '@/components/AnimatedCard';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { formatEventDate, formatINR } from '@/lib/formatters';
 import { EVENT_REPORTS_LIST_QUERY } from '@/lib/queries';
@@ -50,8 +51,8 @@ export function EventsPage() {
               const heads = event.eventHeads?.map((h) => h.name).filter(Boolean) ?? [];
 
               return (
-                <article className="event-card" key={event._id}>
-                  <Link to={`/events/${event.slug}`} className="event-card-link">
+                <AnimatedCard className="event-card" key={event._id}>
+                  <CardLink title={event.title} to={`/events/${event.slug}`} className="event-card-link">
                     <div className="event-card-image">
                       {coverUrl ? (
                         <img src={coverUrl} alt={event.title} loading="lazy" />
@@ -97,8 +98,8 @@ export function EventsPage() {
                         Read full report <ArrowRight size={15} />
                       </span>
                     </div>
-                  </Link>
-                </article>
+                  </CardLink>
+                </AnimatedCard>
               );
             })}
           </div>

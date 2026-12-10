@@ -1,3 +1,6 @@
+import { CardLink } from '@/components/CardLink';
+import { RevealSection } from '@/components/RevealSection';
+import { AnimatedCard } from '@/components/AnimatedCard';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText } from 'lucide-react';
 import { getImageUrl } from '@/lib/sanity';
@@ -13,7 +16,7 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
   const displayReports = annualReports ? annualReports.slice(0, 3) : [];
 
   return (
-    <section className="reports-section">
+    <RevealSection className="reports-section">
       <div className="content-width" id="reports">
         <div className="section-heading-row reports-heading">
           <div>
@@ -57,11 +60,11 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
                 fit: 'crop',
               });
               return (
-                <article
+                <AnimatedCard
                   className={`report-card ${index === 0 ? 'featured-report' : ''}`}
                   key={report._id}
                 >
-                  <Link to={`/reports/annual/${report.slug}`} className="report-card-link">
+                  <CardLink title={report.title} to={`/reports/annual/${report.slug}`} className="report-card-link">
                     <div
                       className="report-cover"
                       style={
@@ -95,13 +98,13 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
                         </span>
                       </div>
                     </div>
-                  </Link>
-                </article>
+                  </CardLink>
+                </AnimatedCard>
               );
             })}
           </div>
         )}
       </div>
-    </section>
+    </RevealSection>
   );
 }

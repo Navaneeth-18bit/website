@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar } from 'lucide-react';
 import { RichTextContent } from '@/components/RichTextContent';
 import { formatEventDate } from '@/lib/formatters';
@@ -8,6 +8,7 @@ import { useSanityQuery } from '@/lib/useSanityData';
 import type { AnnualReportDetail } from '@/types/sanity';
 
 export function AnnualReportDetailPage() {
+  const previewTitle = useLocation().state?.previewTitle;
   const { slug } = useParams<{ slug: string }>();
   const { data: report, loading, error } = useSanityQuery<AnnualReportDetail | null>(
     ANNUAL_REPORT_DETAIL_QUERY,
@@ -18,14 +19,17 @@ export function AnnualReportDetailPage() {
   const coverUrl = getImageUrl(report?.coverImage, { width: 1500 });
 
   return (
-    <main className="inner-page" id="top">
+    <main className="inner-page report-view" id="top">
       <div className="content-width detail-container">
         <Link to="/reports" className="back-link">
           <ArrowLeft size={16} /> Back to Reports
         </Link>
 
         {loading ? (
-          <div className="page-state-card">Loading annual report…</div>
+          <div className="page-state-card" role="status">
+            {typeof previewTitle === 'string' && <h1>{previewTitle}</h1>}
+            Loading annual report…
+          </div>
         ) : error || !report ? (
           <div className="page-state-card">
             <h3>Annual report not found</h3>

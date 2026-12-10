@@ -11,9 +11,9 @@ import { JoinSection } from '@/components/JoinSection';
 import { MessagesSection } from '@/components/MessagesSection';
 import { ReportsSection } from '@/components/ReportsSection';
 import { StorySection } from '@/components/StorySection';
-import { ANNUAL_REPORTS_LIST_QUERY, HOME_PAGE_QUERY, OPINIONS_QUERY } from '@/lib/queries';
+import { ANNUAL_REPORTS_LIST_QUERY, GALLERY_QUERY, HOME_PAGE_QUERY, OPINIONS_QUERY } from '@/lib/queries';
 import { useSanityQuery } from '@/lib/useSanityData';
-import type { AnnualReportSummary, HomePageData, OpinionCard } from '@/types/sanity';
+import type { AnnualReportSummary, GalleryData, HomePageData, OpinionCard } from '@/types/sanity';
 
 type HomePageProps = {
   onDonateClick: () => void;
@@ -24,6 +24,7 @@ export function HomePage({ onDonateClick }: HomePageProps) {
   const location = useLocation();
 
   const { data: homePage } = useSanityQuery<HomePageData | null>(HOME_PAGE_QUERY);
+  const { data: gallery } = useSanityQuery<GalleryData | null>(GALLERY_QUERY);
   const { data: opinions } = useSanityQuery<OpinionCard[] | null>(OPINIONS_QUERY);
   const {
     data: annualReports,
@@ -57,7 +58,7 @@ export function HomePage({ onDonateClick }: HomePageProps) {
       <StorySection />
       <MessagesSection opinions={opinions} />
       <InitiativesSection onSelectInitiative={handlePrefillContact} />
-      <GallerySection media={homePage?.galleryMedia ?? homePage?.slideshowMedia} />
+      <GallerySection media={gallery?.items ?? homePage?.slideshowMedia} />
       <EventsSection />
       <CoreMembersSection />
       <ReportsSection

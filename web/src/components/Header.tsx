@@ -1,3 +1,4 @@
+import { DonateButton } from '@/components/DonateButton';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
@@ -11,6 +12,7 @@ type HeaderProps = {
 
 export function Header({ onDonateClick }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
   const { siteSettings } = useSiteData();
   const location = useLocation();
   const navigate = useNavigate();
@@ -23,6 +25,34 @@ export function Header({ onDonateClick }: HeaderProps) {
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    setNavHidden(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (menuOpen) {
+      setNavHidden(false);
+      return;
+    }
+
+    let previousScrollY = window.scrollY;
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const scrollDifference = currentScrollY - previousScrollY;
+
+      if (currentScrollY <= 80 || scrollDifference < -5) {
+        setNavHidden(false);
+      } else if (scrollDifference > 5) {
+        setNavHidden(true);
+      }
+
+      previousScrollY = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, {passive: true});
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -58,7 +88,9 @@ export function Header({ onDonateClick }: HeaderProps) {
   };
 
   return (
-    <header className={isHome ? 'topbar' : 'topbar topbar-solid'}>
+    <header
+      className={`topbar${isHome ? '' : ' topbar-solid'}${navHidden ? ' topbar-hidden' : ''}`}
+    >
       {announcement ? (
         <div className="announcement-bar" role="status">
           <div className="content-width">{announcement}</div>
@@ -109,16 +141,16 @@ export function Header({ onDonateClick }: HeaderProps) {
           <a href="/#reports" onClick={handleSectionClick('reports')}>
             Reports
           </a>
-          <a href="/#core-members" onClick={handleSectionClick('core-members')}>
+          <Link to="/core-team" onClick={() => setMenuOpen(false)}>
             Core Members
-          </a>
+          </Link>
           <a href="/#contact" onClick={handleSectionClick('contact')}>
             Contact
           </a>
           {donationsEnabled ? (
-            <button type="button" className="nav-donate" onClick={handleDonateClick}>
+            <DonateButton className="nav-donate" onClick={handleDonateClick}>
               Donate
-            </button>
+            </DonateButton>
           ) : null}
         </nav>
       </div>

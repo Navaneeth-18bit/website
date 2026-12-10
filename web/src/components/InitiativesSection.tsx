@@ -1,3 +1,5 @@
+import { RevealSection } from '@/components/RevealSection';
+import { AnimatedCard } from '@/components/AnimatedCard';
 import {useEffect, useRef, useState} from 'react'
 import {ArrowRight, ChevronLeft, ChevronRight} from 'lucide-react'
 import {initiatives} from '@/data/siteContent'
@@ -52,7 +54,7 @@ export function InitiativesSection({onSelectInitiative}: InitiativesSectionProps
   }
 
   return (
-    <section className="initiatives-section" id="initiatives">
+    <RevealSection className="initiatives-section" id="initiatives">
       <div className="content-width">
         <div className="section-heading-row">
           <div>
@@ -90,7 +92,7 @@ export function InitiativesSection({onSelectInitiative}: InitiativesSectionProps
 
         <div className="initiative-grid" ref={carouselRef}>
           {initiatives.map((initiative) => (
-            <article className={`initiative-card ${initiative.accent}`} key={initiative.number}>
+            <AnimatedCard className={`initiative-card ${initiative.accent}`} key={initiative.number}>
               <div className="card-image" aria-hidden="true">
                 <span>{initiative.number}</span>
               </div>
@@ -105,10 +107,10 @@ export function InitiativesSection({onSelectInitiative}: InitiativesSectionProps
                   Ask us about this <ArrowRight size={15} />
                 </button>
               </div>
-            </article>
+            </AnimatedCard>
           ))}
         </div>
       </div>
-    </section>
+    </RevealSection>
   )
 }

@@ -1,3 +1,5 @@
+import { RevealSection } from '@/components/RevealSection';
+import { AnimatedCard } from '@/components/AnimatedCard';
 import { Quote } from 'lucide-react';
 import { getImageUrl } from '@/lib/sanity';
 import type { OpinionCard } from '@/types/sanity';
@@ -10,7 +12,7 @@ export function MessagesSection({ opinions }: MessagesSectionProps) {
   if (!opinions || opinions.length === 0) return null;
 
   return (
-    <section
+    <RevealSection
       className="messages-section"
       id="messages"
       aria-labelledby="messages-section-heading"
@@ -34,7 +36,7 @@ export function MessagesSection({ opinions }: MessagesSectionProps) {
           {opinions.map((item) => {
                 const photoUrl = getImageUrl(item.photo, { width: 200, height: 200, fit: 'crop' });
                 return (
-                  <article className="message-card" key={item._id}>
+                  <AnimatedCard className="message-card" key={item._id}>
                     <div className="message-card-top opinion-card-top">
                       <div className="opinion-author">
                         {photoUrl ? (
@@ -63,11 +65,11 @@ export function MessagesSection({ opinions }: MessagesSectionProps) {
                     </div>
 
                     <blockquote className="message-quote">“{item.content}”</blockquote>
-                  </article>
+                  </AnimatedCard>
                 );
               })}
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 }

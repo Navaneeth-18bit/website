@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { useLayoutEffect, useState } from 'react';
+import { createBrowserRouter, RouterProvider, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { House } from 'lucide-react';
 import { DonationModal } from '@/components/DonationModal';
 import { Footer } from '@/components/Footer';
@@ -15,13 +15,13 @@ import { ReportsPage } from '@/pages/ReportsPage';
 function ScrollManager() {
   const { pathname, hash } = useLocation();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
 
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
   return null;
@@ -60,14 +60,10 @@ function AppShell() {
   );
 }
 
+const router = createBrowserRouter([{ path: "*", element: <AppShell /> }]);
+
 function App() {
-  return (
-    <BrowserRouter>
-      <SiteProvider>
-        <AppShell />
-      </SiteProvider>
-    </BrowserRouter>
-  );
+  return <SiteProvider><RouterProvider router={router} /></SiteProvider>;
 }
 
 export default App;

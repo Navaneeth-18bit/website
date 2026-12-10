@@ -1,3 +1,5 @@
+import { RevealSection } from '@/components/RevealSection';
+import { DonateButton } from '@/components/DonateButton';
 import { ArrowRight, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '@/lib/useSanityData';
@@ -11,7 +13,7 @@ export function JoinSection({ onDonateClick }: JoinSectionProps) {
   const donationsEnabled = siteSettings?.donationsEnabled !== false;
 
   return (
-    <section className="join-section content-width">
+    <RevealSection className="join-section content-width">
       <div className="join-inner">
         <div>
           <p className="eyebrow light">
@@ -30,9 +32,9 @@ export function JoinSection({ onDonateClick }: JoinSectionProps) {
             are, and join a growing circle of people who care.
           </p>
           {donationsEnabled ? (
-            <button type="button" className="button button-amber" onClick={onDonateClick}>
-              Join the movement <ArrowRight size={17} />
-            </button>
+            <DonateButton className="button button-amber" onClick={onDonateClick}>
+              Join the movement
+            </DonateButton>
           ) : (
             <Link to="/events" className="button button-amber">
               Explore our events <ArrowRight size={17} />
@@ -42,6 +44,6 @@ export function JoinSection({ onDonateClick }: JoinSectionProps) {
 
         <Heart className="join-heart" size={145} strokeWidth={0.7} aria-hidden="true" />
       </div>
-    </section>
+    </RevealSection>
   );
 }

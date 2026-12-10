@@ -1,3 +1,4 @@
+import { RevealSection } from '@/components/RevealSection';
 import { HandCoins, HeartPulse, UtensilsCrossed } from 'lucide-react';
 import { formatCount, formatINR } from '@/lib/formatters';
 import type { HomePageData } from '@/types/sanity';
@@ -40,7 +41,7 @@ export function ImpactSection({ homePage }: ImpactSectionProps) {
   ];
 
   return (
-    <section className="impact-strip" id="impact" aria-label="Our impact">
+    <RevealSection className="impact-strip" id="impact" aria-label="Our impact">
       <div className="impact-wave-top" aria-hidden="true">
         <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
           <path d="M0,20 C440,-46 990,134 1440,70 L1440,90 L0,90 Z" />
@@ -64,6 +65,6 @@ export function ImpactSection({ homePage }: ImpactSectionProps) {
           <path d="M0,69 C300,139 654,-26 960,10 C1144,30 1296,64 1440,82 L1440,90 L0,90 Z" />
         </svg>
       </div>
-    </section>
+    </RevealSection>
   );
 }

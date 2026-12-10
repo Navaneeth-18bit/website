@@ -1,4 +1,5 @@
-﻿import { ArrowRight } from 'lucide-react';
+import { RevealSection } from '@/components/RevealSection';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { TeamGrid } from '@/components/TeamGrid';
 import { CORE_TEAM_PREVIEW_QUERY } from '@/lib/queries';
@@ -10,7 +11,7 @@ export function CoreMembersSection() {
     useSanityQuery<Pick<CoreTeamYear, 'year' | 'members'>>(CORE_TEAM_PREVIEW_QUERY);
 
   return (
-    <section id="core-members" className="content-width core-members-section" aria-labelledby="core-members-title">
+    <RevealSection id="core-members" className="content-width core-members-section" aria-labelledby="core-members-title">
       <div className="section-heading-row">
         <div>
           {data?.year && <p className="eyebrow"><span /> {data.year}</p>}
@@ -27,6 +28,6 @@ export function CoreMembersSection() {
           {loading ? 'Loading core members…' : error ? 'Core members could not be loaded.' : 'No core members have been published yet.'}
         </p>
       )}
-    </section>
+    </RevealSection>
   );
 }

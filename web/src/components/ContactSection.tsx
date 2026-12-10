@@ -1,3 +1,4 @@
+import { RevealSection } from '@/components/RevealSection';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowRight, Check, Instagram, Mail, Phone, Send, Youtube } from 'lucide-react';
@@ -45,7 +46,7 @@ export function ContactSection({ prefilledMessage, prefillVersion }: ContactSect
   };
 
   return (
-    <section className="contact-section content-width" id="contact">
+    <RevealSection className="contact-section content-width" id="contact">
       <div className="contact-intro">
         <p className="eyebrow">
           <span /> Say hello
@@ -170,6 +171,6 @@ export function ContactSection({ prefilledMessage, prefillVersion }: ContactSect
           </>
         )}
       </form>
-    </section>
+    </RevealSection>
   );
 }

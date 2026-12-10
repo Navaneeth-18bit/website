@@ -1,18 +1,17 @@
+import { RevealSection } from '@/components/RevealSection';
 import { ArrowDownRight } from 'lucide-react';
+import { SiteLogo } from '@/components/SiteLogo';
 import { storyContent } from '@/data/siteContent';
 
 export function StorySection() {
   return (
-    <section
+    <RevealSection
       className="story-section content-width"
       id="what-thanal-means"
       aria-labelledby="what-thanal-means-heading"
     >
-      <div className="story-media">
-        <div className="story-image-frame story-art" aria-label={storyContent.caption}>
-          <span className="story-art-mark" aria-hidden="true">T</span>
-          <div className="story-caption">{storyContent.caption}</div>
-        </div>
+      <div className="story-media story-art">
+        <SiteLogo variant="story" />
       </div>
 
       <div className="story-copy">
@@ -41,6 +40,6 @@ export function StorySection() {
           </span>
         </a>
       </div>
-    </section>
+    </RevealSection>
   );
 }

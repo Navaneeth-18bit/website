@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, Users } from 'lucide-react';
 import { RichTextContent } from '@/components/RichTextContent';
 import { formatEventDate, formatINR } from '@/lib/formatters';
@@ -8,6 +8,7 @@ import { useSanityQuery } from '@/lib/useSanityData';
 import type { EventReportDetail } from '@/types/sanity';
 
 export function EventDetailPage() {
+  const previewTitle = useLocation().state?.previewTitle;
   const { slug } = useParams<{ slug: string }>();
   const { data: event, loading, error } = useSanityQuery<EventReportDetail | null>(
     EVENT_REPORT_DETAIL_QUERY,
@@ -18,14 +19,17 @@ export function EventDetailPage() {
   const coverUrl = getImageUrl(event?.coverImage, { width: 1500 });
 
   return (
-    <main className="inner-page" id="top">
+    <main className="inner-page report-view" id="top">
       <div className="content-width detail-container">
         <Link to="/events" className="back-link">
           <ArrowLeft size={16} /> Back to Event Reports
         </Link>
 
         {loading ? (
-          <div className="page-state-card">Loading event report…</div>
+          <div className="page-state-card" role="status">
+            {typeof previewTitle === 'string' && <h1>{previewTitle}</h1>}
+            Loading event report…
+          </div>
         ) : error || !event ? (
           <div className="page-state-card">
             <h3>Event report not found</h3>
