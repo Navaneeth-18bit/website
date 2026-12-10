@@ -7,6 +7,7 @@ import { useSiteData } from '@/lib/useSanityData';
 import type { SlideshowItem } from '@/types/sanity';
 
 type HeroSectionProps = {
+  heroDescription?: string;
   slideshowMedia?: SlideshowItem[];
   onDonateClick: () => void;
 };
@@ -17,12 +18,12 @@ type ResolvedSlide = {
   video?: string;
   iframeSrc?: string;
   alt: string;
-  description: string;
 };
 
-export function HeroSection({ slideshowMedia, onDonateClick }: HeroSectionProps) {
+export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: HeroSectionProps) {
   const { siteSettings } = useSiteData();
   const donationsEnabled = siteSettings?.donationsEnabled !== false;
+  const heroLead = heroDescription?.trim();
 
   const slides: ResolvedSlide[] = useMemo(() => {
     if (!slideshowMedia || slideshowMedia.length === 0) return [];
@@ -37,8 +38,6 @@ export function HeroSection({ slideshowMedia, onDonateClick }: HeroSectionProps)
             video: parsed.kind === 'mp4' ? parsed.src : undefined,
             iframeSrc: parsed.kind === 'iframe' ? parsed.src : undefined,
             alt: item.caption || 'Thanal MEC event highlight video',
-            description:
-              item.caption || 'Students showing up for their community, one act of care at a time.',
           };
         }
 
@@ -48,8 +47,6 @@ export function HeroSection({ slideshowMedia, onDonateClick }: HeroSectionProps)
           id: item._key || `photo-${idx}`,
           image: imgUrl,
           alt: item.caption || 'Thanal MEC event photo',
-          description:
-            item.caption || 'Students showing up for their community, one act of care at a time.',
         };
       })
       .filter((s): s is ResolvedSlide => s !== null);
@@ -145,11 +142,7 @@ export function HeroSection({ slideshowMedia, onDonateClick }: HeroSectionProps)
               <br />
               A Lasting Impact
             </h1>
-            <p className="hero-lead" aria-live="polite">
-              {activeSlide?.description ? `${activeSlide.description} ` : ''}We are a student
-              collective at Model Engineering College turning everyday giving into steady support
-              since 2011.
-            </p>
+            {heroLead ? <p className="hero-lead">{heroLead}</p> : null}
             {donationsEnabled ? (
               <DonateButton className="hero-cta-pill" onClick={onDonateClick}>
                 Join the Movement
