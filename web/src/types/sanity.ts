@@ -79,6 +79,7 @@ export interface GalleryData {
 
 export interface HomePageData {
   _id: string;
+  heroDescription?: string;
   slideshowMedia?: SlideshowItem[];
   totalCharitySpentLabel?: string;
   totalCharitySpent: number;

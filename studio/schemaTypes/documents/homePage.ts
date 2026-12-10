@@ -7,6 +7,7 @@ export const homePage = defineType({
   type: 'document',
   icon: HomeIcon,
   fieldsets: [
+    {name: 'hero', title: 'Hero Content', options: {collapsible: true, collapsed: false}},
     {
       name: 'slideshow',
       title: 'Homepage event slideshow',
@@ -15,6 +16,14 @@ export const homePage = defineType({
     {name: 'impact', title: 'Impact Numbers', options: {collapsible: true, collapsed: false}},
   ],
   fields: [
+    defineField({
+      name: 'heroDescription',
+      title: 'Hero paragraph',
+      type: 'text',
+      rows: 3,
+      fieldset: 'hero',
+      description: 'Paragraph displayed below the homepage title.',
+    }),
     defineField({
       name: 'slideshowMedia',
       title: 'Event photos and videos',

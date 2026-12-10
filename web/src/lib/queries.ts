@@ -28,6 +28,7 @@ export const DONATION_SETTINGS_QUERY = `
 export const HOME_PAGE_QUERY = `
   *[_id == "homePage"][0]{
     _id,
+    heroDescription,
     slideshowMedia[]{
       _key,
       mediaType,

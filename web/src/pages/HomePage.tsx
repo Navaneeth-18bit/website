@@ -53,7 +53,11 @@ export function HomePage({ onDonateClick }: HomePageProps) {
 
   return (
     <main id="top">
-      <HeroSection slideshowMedia={homePage?.slideshowMedia} onDonateClick={onDonateClick} />
+      <HeroSection
+        heroDescription={homePage?.heroDescription}
+        slideshowMedia={homePage?.slideshowMedia}
+        onDonateClick={onDonateClick}
+      />
       <ImpactSection homePage={homePage} />
       <StorySection />
       <MessagesSection opinions={opinions} />
