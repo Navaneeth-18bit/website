@@ -347,7 +347,7 @@ h2 em {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: clamp(610px, 82vh, 770px);
+  min-height: max(610px, 100svh);
   overflow: hidden;
   padding: 136px 0 124px;
   position: relative;
@@ -515,7 +515,6 @@ h2 em {
 .impact-strip {
   background: #45583f;
   color: #f4efe2;
-  margin-top: -48px;
   padding: clamp(30px, 4vw, 64px) 0 calc(50px + clamp(30px, 4vw, 64px));
   position: relative;
   z-index: 3;
@@ -1615,7 +1614,7 @@ h2 em {
   }
 
   .hero-visual {
-    min-height: 580px;
+    min-height: max(580px, 100svh);
     padding: 118px 0 104px;
   }
 
@@ -1724,7 +1723,7 @@ h2 em {
 
 @media (max-width: 520px) {
   .hero-visual {
-    min-height: 540px;
+    min-height: max(540px, 100svh);
     padding: 112px 0 92px;
   }
 
