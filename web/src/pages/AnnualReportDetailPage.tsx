@@ -22,7 +22,7 @@ export function AnnualReportDetailPage() {
     <main className="inner-page report-view" id="top">
       <div className="content-width detail-container">
         <Link to="/reports" className="back-link">
-          <ArrowLeft size={16} /> Back to Reports
+          <ArrowLeft size={16} /> Back to Annual Reports
         </Link>
 
         {loading ? (

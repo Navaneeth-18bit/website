@@ -7,8 +7,8 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
     <div className="team-grid">
       {members.map((member, index) => {
         const photoUrl = getImageUrl(member.photo, {
-          width: 600,
-          height: 600,
+          width: 320,
+          height: 320,
           fit: 'crop',
         });
         return (
