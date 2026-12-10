@@ -72,6 +72,7 @@ export type SlideshowItem =
 export interface HomePageData {
   _id: string;
   slideshowMedia?: SlideshowItem[];
+  galleryMedia?: SlideshowItem[];
   totalCharitySpentLabel?: string;
   totalCharitySpent: number;
   foodPacketsDonatedLabel?: string;

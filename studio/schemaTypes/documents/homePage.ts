@@ -24,6 +24,13 @@ export const homePage = defineType({
       description: 'Add photos or videos, then drag them to choose their order in the slideshow.',
     }),
     defineField({
+      name: 'galleryMedia',
+      title: 'Gallery photos and videos',
+      type: 'array',
+      of: [defineArrayMember({type: 'slideshowItem'})],
+      description: 'Add captions and drag items into the order they should appear in the homepage gallery.',
+    }),
+    defineField({
       name: 'totalCharitySpentLabel',
       title: 'Title for total amount spent',
       type: 'string',
