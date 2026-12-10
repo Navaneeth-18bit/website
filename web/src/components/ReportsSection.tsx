@@ -1,3 +1,4 @@
+import { AnimatedCard } from '@/components/AnimatedCard';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText } from 'lucide-react';
 import { getImageUrl } from '@/lib/sanity';
@@ -57,7 +58,7 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
                 fit: 'crop',
               });
               return (
-                <article
+                <AnimatedCard
                   className={`report-card ${index === 0 ? 'featured-report' : ''}`}
                   key={report._id}
                 >
@@ -96,7 +97,7 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
                       </div>
                     </div>
                   </Link>
-                </article>
+                </AnimatedCard>
               );
             })}
           </div>

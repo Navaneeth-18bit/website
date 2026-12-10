@@ -1,3 +1,4 @@
+import { AnimatedCard } from '@/components/AnimatedCard';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { formatEventDate, formatINR } from '@/lib/formatters';
@@ -50,7 +51,7 @@ export function EventsPage() {
               const heads = event.eventHeads?.map((h) => h.name).filter(Boolean) ?? [];
 
               return (
-                <article className="event-card" key={event._id}>
+                <AnimatedCard className="event-card" key={event._id}>
                   <Link to={`/events/${event.slug}`} className="event-card-link">
                     <div className="event-card-image">
                       {coverUrl ? (
@@ -98,7 +99,7 @@ export function EventsPage() {
                       </span>
                     </div>
                   </Link>
-                </article>
+                </AnimatedCard>
               );
             })}
           </div>

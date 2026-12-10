@@ -1,3 +1,4 @@
+import { AnimatedCard } from '@/components/AnimatedCard';
 import { getImageUrl } from '@/lib/sanity';
 import type { TeamMember } from '@/types/sanity';
 
@@ -11,7 +12,7 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
           fit: 'crop',
         });
         return (
-          <article className="team-card" key={`${member._id}-${index}`}>
+          <AnimatedCard className="team-card" key={`${member._id}-${index}`}>
             <div className="team-photo-wrap">
               {photoUrl ? (
                 <img src={photoUrl} alt={member.name} loading="lazy" />
@@ -25,7 +26,7 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
               <h3>{member.name}</h3>
               <p>{member.position}</p>
             </div>
-          </article>
+          </AnimatedCard>
         );
       })}
     </div>

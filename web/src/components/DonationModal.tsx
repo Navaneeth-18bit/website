@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Check,
   Copy,
@@ -19,6 +20,7 @@ type DonationModalProps = {
 type PaymentTab = 'upi' | 'bank';
 
 export function DonationModal({ open, onClose }: DonationModalProps) {
+  const reduceMotion = useReducedMotion();
   const { siteSettings, donationSettings, loading, error } = useSiteData();
   const [activeTab, setActiveTab] = useState<PaymentTab>('upi');
   const [donationAmount, setDonationAmount] = useState('');
@@ -47,8 +49,6 @@ export function DonationModal({ open, onClose }: DonationModalProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
-
   const qrUrl = getImageUrl(donationSettings?.upiQrCode, { width: 700 });
   const upiId = donationSettings?.upiId?.trim();
   const bank = donationSettings?.bankAccount;
@@ -72,9 +72,24 @@ const upiDeepLink = upiId
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div
+    <AnimatePresence>
+      {open && (
+      <motion.div className="modal-backdrop" onClick={onClose}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.2 }}>
+      {!reduceMotion && (
+        <motion.div className="donation-ripple" aria-hidden="true"
+          initial={{ scale: 0.1, opacity: 0.8 }}
+          animate={{ scale: 1, opacity: 0 }}
+          transition={{ duration: 0.85, ease: 'easeOut' }}
+        />
+      )}
+      <motion.div
         className="donation-modal"
+        initial={{ y: reduceMotion ? 0 : 20, scale: reduceMotion ? 1 : 0.97 }}
+        animate={{ y: 0, scale: 1 }}
+        exit={{ y: reduceMotion ? 0 : 8 }}
+        transition={{ duration: reduceMotion ? 0 : 0.28, ease: 'easeOut' }}
         role="dialog"
         aria-modal="true"
         aria-labelledby="donation-modal-title"
@@ -267,7 +282,9 @@ const upiDeepLink = upiId
             </p>
           </>
         )}
-      </div>
-    </div>
+      </motion.div>
+      </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

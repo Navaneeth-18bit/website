@@ -1,3 +1,4 @@
+import { AnimatedCard } from '@/components/AnimatedCard';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, BarChart3, BookOpen, FileText } from 'lucide-react';
@@ -128,7 +129,7 @@ export function ReportsPage() {
                   fit: 'crop',
                 });
                 return (
-                  <article className="report-card" key={report._id}>
+                  <AnimatedCard className="report-card" key={report._id}>
                     <Link to={`/reports/annual/${report.slug}`} className="report-card-link">
                       <div
                         className="report-cover"
@@ -166,7 +167,7 @@ export function ReportsPage() {
                         </div>
                       </div>
                     </Link>
-                  </article>
+                  </AnimatedCard>
                 );
               })}
             </div>
