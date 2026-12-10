@@ -6,11 +6,11 @@ import { siteInfo } from '@/data/siteContent';
 import { useSiteData } from '@/lib/useSanityData';
 
 type ContactSectionProps = {
-  prefilledMessage: string;
-  prefillVersion: number;
+  prefilledMessage?: string;
+  prefillVersion?: number;
 };
 
-export function ContactSection({ prefilledMessage, prefillVersion }: ContactSectionProps) {
+export function ContactSection({ prefilledMessage = '', prefillVersion = 0 }: ContactSectionProps) {
   const { siteSettings, loading, error } = useSiteData();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

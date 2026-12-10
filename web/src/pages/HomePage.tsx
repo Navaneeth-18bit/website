@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { CoreMembersSection } from '@/components/CoreMembersSection';
+import { ContactSection } from '@/components/ContactSection';
 import { EventsSection } from '@/components/EventsSection';
 import { FinancesSection } from '@/components/FinancesSection';
 import { GallerySection } from '@/components/GallerySection';
-import { CoreMembersSection } from '@/components/CoreMembersSection';
-import { ContactSection } from '@/components/ContactSection';
 import { HeroSection } from '@/components/HeroSection';
 import { ImpactSection } from '@/components/ImpactSection';
 import { InitiativesSection } from '@/components/InitiativesSection';
@@ -12,7 +12,12 @@ import { JoinSection } from '@/components/JoinSection';
 import { MessagesSection } from '@/components/MessagesSection';
 import { ReportsSection } from '@/components/ReportsSection';
 import { StorySection } from '@/components/StorySection';
-import { ANNUAL_REPORTS_LIST_QUERY, GALLERY_QUERY, HOME_PAGE_QUERY, OPINIONS_QUERY } from '@/lib/queries';
+import {
+  ANNUAL_REPORTS_LIST_QUERY,
+  GALLERY_QUERY,
+  HOME_PAGE_QUERY,
+  OPINIONS_QUERY,
+} from '@/lib/queries';
 import { useSanityQuery } from '@/lib/useSanityData';
 import type { AnnualReportSummary, GalleryData, HomePageData, OpinionCard } from '@/types/sanity';
 
@@ -21,7 +26,6 @@ type HomePageProps = {
 };
 
 export function HomePage({ onDonateClick }: HomePageProps) {
-  const [contactPrefill, setContactPrefill] = useState({ message: '', version: 0 });
   const location = useLocation();
 
   const { data: homePage } = useSanityQuery<HomePageData | null>(HOME_PAGE_QUERY);
@@ -31,9 +35,7 @@ export function HomePage({ onDonateClick }: HomePageProps) {
     data: annualReports,
     loading: reportsLoading,
     error: reportsError,
-  } = useSanityQuery<AnnualReportSummary[] | null>(
-    ANNUAL_REPORTS_LIST_QUERY,
-  );
+  } = useSanityQuery<AnnualReportSummary[] | null>(ANNUAL_REPORTS_LIST_QUERY);
 
   useEffect(() => {
     if (location.hash) {
@@ -45,13 +47,6 @@ export function HomePage({ onDonateClick }: HomePageProps) {
     }
   }, [location.hash]);
 
-  const handlePrefillContact = (message: string) => {
-    setContactPrefill((current) => ({
-      message,
-      version: current.version + 1,
-    }));
-  };
-
   return (
     <main id="top">
       <HeroSection
@@ -62,7 +57,7 @@ export function HomePage({ onDonateClick }: HomePageProps) {
       <ImpactSection homePage={homePage} />
       <StorySection />
       <MessagesSection opinions={opinions} />
-      <InitiativesSection onSelectInitiative={handlePrefillContact} />
+      <InitiativesSection />
       <GallerySection media={gallery?.items ?? homePage?.slideshowMedia} />
       <EventsSection />
       <CoreMembersSection />
@@ -73,10 +68,7 @@ export function HomePage({ onDonateClick }: HomePageProps) {
         error={reportsError}
       />
       <JoinSection onDonateClick={onDonateClick} />
-      <ContactSection
-        prefilledMessage={contactPrefill.message}
-        prefillVersion={contactPrefill.version}
-      />
+      <ContactSection />
     </main>
   );
 }
