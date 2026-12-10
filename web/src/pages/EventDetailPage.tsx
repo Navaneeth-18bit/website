@@ -18,7 +18,7 @@ export function EventDetailPage() {
   const coverUrl = getImageUrl(event?.coverImage, { width: 1500 });
 
   return (
-    <main className="inner-page" id="top">
+    <main className="inner-page report-view" id="top">
       <div className="content-width detail-container">
         <Link to="/events" className="back-link">
           <ArrowLeft size={16} /> Back to Event Reports

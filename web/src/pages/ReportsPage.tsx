@@ -66,7 +66,7 @@ export function ReportsPage() {
   };
 
   return (
-    <main className="inner-page" id="top">
+    <main className="inner-page report-view" id="top">
       <section className="page-hero content-width">
         <p className="eyebrow">
           <span /> Transparency &amp; chronicles

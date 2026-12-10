@@ -2113,6 +2113,26 @@ h2 em {
   padding: 56px 0 96px;
 }
 
+.site-shell:has(.report-view) {
+  background-color: #f1f2e7;
+  isolation: isolate;
+}
+
+.site-shell:has(.report-view)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('./assets/report-background.svg') center / 100% 100% no-repeat;
+}
+
+@media (max-width: 850px) {
+  .site-shell:has(.report-view)::before {
+    background-size: 115% 100%;
+  }
+}
+
 .page-hero {
   margin-bottom: 44px;
 }
@@ -2536,7 +2556,7 @@ h2 em {
 
 /* ===== Portable Text / Rich Text ===== */
 .detail-prose {
-  background: #fffaf0;
+  background: #fff;
   border: 1px solid #d8dfd0;
   border-radius: 16px;
   padding: 36px 40px;
