@@ -108,7 +108,8 @@ h2 em {
 
 /* ===== Header / overlaid nav ===== */
 .topbar {
-  background-color: rgba(24, 60, 50, 0.94);
+  background-color: rgba(24, 60, 50, 0.98);
+  backdrop-filter: blur(8px);
   left: 0;
   position: fixed;
   right: 0;
@@ -349,7 +350,8 @@ h2 em {
   justify-content: flex-end;
   min-height: max(610px, 100svh);
   overflow: hidden;
-  padding: 136px 0 124px;
+  --hero-bottom-space: 124px;
+  padding: 136px 0 var(--hero-bottom-space);
   position: relative;
 }
 
@@ -441,8 +443,23 @@ h2 em {
 }
 
 .hero-controls-group {
-  flex-shrink: 0;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  max-width: min(38ch, 100%);
+  margin-inline-start: auto;
   padding-bottom: 6px;
+}
+
+.hero-slide-caption {
+  margin: 0;
+  transform: translateY(calc(var(--hero-bottom-space) - 32px));
+  color: #fff9ed;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: right;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 4px #102d26;
 }
 
 .hero-slide-controls {
@@ -1557,7 +1574,8 @@ h2 em {
   }
 
   .hero-visual {
-    padding: 120px 0 116px;
+    --hero-bottom-space: 116px;
+    padding: 120px 0 var(--hero-bottom-space);
   }
 
   .hero-bottom-bar {
@@ -1615,7 +1633,8 @@ h2 em {
 
   .hero-visual {
     min-height: max(580px, 100svh);
-    padding: 118px 0 104px;
+    --hero-bottom-space: 104px;
+    padding: 118px 0 var(--hero-bottom-space);
   }
 
   .hero-bottom-bar {
@@ -1724,7 +1743,8 @@ h2 em {
 @media (max-width: 520px) {
   .hero-visual {
     min-height: max(540px, 100svh);
-    padding: 112px 0 92px;
+    --hero-bottom-space: 92px;
+    padding: 112px 0 var(--hero-bottom-space);
   }
 
   .hero-bottom-bar {
@@ -3121,8 +3141,26 @@ h2 em {
   }
 
   .hero-visual {
-    min-height: max(540px, 88svh);
-    padding: 104px 0 64px;
+    min-height: 0;
+    --hero-bottom-space: 48px;
+    padding: calc(40svh - 56px) 0 var(--hero-bottom-space);
+  }
+
+  .hero-media-layer {
+    bottom: auto;
+    height: 40svh;
+  }
+
+  .hero-copy-block {
+    background: transparent;
+  }
+
+  .hero-slide-caption {
+    display: none;
+  }
+
+  .hero-controls-group {
+    order: -1;
   }
 
   .hero-copy-block h1 {
@@ -3305,8 +3343,8 @@ h2 em {
   }
 
   .modal-backdrop {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .donation-modal {

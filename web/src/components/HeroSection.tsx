@@ -18,6 +18,7 @@ type ResolvedSlide = {
   video?: string;
   iframeSrc?: string;
   alt: string;
+  caption?: string;
 };
 
 export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: HeroSectionProps) {
@@ -30,6 +31,7 @@ export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: 
 
     return slideshowMedia
       .map((item, idx): ResolvedSlide | null => {
+        const caption = item.caption?.trim();
         if (item.mediaType === 'video') {
           const parsed = parseVideoUrl(item.videoUrl);
           if (!parsed) return null;
@@ -37,7 +39,8 @@ export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: 
             id: item._key || `video-${idx}`,
             video: parsed.kind === 'mp4' ? parsed.src : undefined,
             iframeSrc: parsed.kind === 'iframe' ? parsed.src : undefined,
-            alt: item.caption || 'Thanal MEC event highlight video',
+            caption,
+            alt: caption || 'Thanal MEC event highlight video',
           };
         }
 
@@ -46,7 +49,8 @@ export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: 
         return {
           id: item._key || `photo-${idx}`,
           image: imgUrl,
-          alt: item.caption || 'Thanal MEC event photo',
+          caption,
+          alt: caption || 'Thanal MEC event photo',
         };
       })
       .filter((s): s is ResolvedSlide => s !== null);
@@ -154,9 +158,9 @@ export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: 
             )}
           </div>
 
-          {slides.length > 1 ? (
+          {(slides.length > 1 || activeSlide?.caption) && (
             <div className="hero-controls-group">
-              <div className="hero-slide-controls">
+              {slides.length > 1 && <div className="hero-slide-controls">
                 <button type="button" onClick={showPreviousSlide} aria-label="Show previous slide">
                   <ChevronLeft size={18} />
                 </button>
@@ -176,9 +180,10 @@ export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: 
                 <button type="button" onClick={showNextSlide} aria-label="Show next slide">
                   <ChevronRight size={18} />
                 </button>
-              </div>
+              </div>}
+              {activeSlide?.caption && <p className="hero-slide-caption">{activeSlide.caption}</p>}
             </div>
-          ) : null}
+          )}
         </div>
       </div>
     </section>
