@@ -41,7 +41,6 @@ export const galleryItem = defineType({
         layout: 'radio',
       },
       initialValue: 'photo',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'image',

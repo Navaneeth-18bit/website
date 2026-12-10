@@ -31,10 +31,11 @@ export function ReportsSection({ annualReports, loading, error }: ReportsSection
           </div>
           <div className="reports-heading-side">
             <p>
-              Explore our annual report blogs and monthly financial transparency statements.
+              Explore our annual reports chronicling each year’s milestones, people, and
+              initiatives.
             </p>
             <Link to="/reports" className="text-link">
-              All annual &amp; financial reports <ArrowRight size={15} />
+              All annual reports <ArrowRight size={15} />
             </Link>
           </div>
         </div>

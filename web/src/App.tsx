@@ -9,6 +9,7 @@ import { AnnualReportDetailPage } from '@/pages/AnnualReportDetailPage';
 import { CoreTeamPage } from '@/pages/CoreTeamPage';
 import { EventDetailPage } from '@/pages/EventDetailPage';
 import { EventsPage } from '@/pages/EventsPage';
+import { FinancesPage } from '@/pages/FinancesPage';
 import { HomePage } from '@/pages/HomePage';
 import { ReportsPage } from '@/pages/ReportsPage';
 
@@ -48,6 +49,7 @@ function AppShell() {
         <Route path="/core-team" element={<CoreTeamPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/events/:slug" element={<EventDetailPage />} />
+        <Route path="/finances" element={<FinancesPage />} />
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/reports/annual/:slug" element={<AnnualReportDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

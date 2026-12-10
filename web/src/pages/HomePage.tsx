@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { EventsSection } from '@/components/EventsSection';
+import { FinancesSection } from '@/components/FinancesSection';
 import { GallerySection } from '@/components/GallerySection';
 import { CoreMembersSection } from '@/components/CoreMembersSection';
 import { ContactSection } from '@/components/ContactSection';
@@ -65,6 +66,7 @@ export function HomePage({ onDonateClick }: HomePageProps) {
       <GallerySection media={gallery?.items ?? homePage?.slideshowMedia} />
       <EventsSection />
       <CoreMembersSection />
+      <FinancesSection />
       <ReportsSection
         annualReports={annualReports}
         loading={reportsLoading}

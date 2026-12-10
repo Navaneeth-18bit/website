@@ -24,8 +24,9 @@ export function Footer() {
 
       <nav className="footer-nav" aria-label="Footer navigation">
         <Link to="/core-team">Core Team</Link>
-        <a href="/#events">Events</a>
-        <a href="/#reports">Reports</a>
+        <Link to="/events">Events</Link>
+        <Link to="/finances">Finances</Link>
+        <Link to="/reports">Reports</Link>
         {email ? (
           <a href={`mailto:${email}`} aria-label={`Email ${email}`}>
             <Mail size={13} aria-hidden="true" />

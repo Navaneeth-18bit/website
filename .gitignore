@@ -23,6 +23,7 @@ logs/
 
 # Local seeding content and media (never committed)
 SEED_CONTENT.md
+SEED_DRAFT.md
 studio/seed-assets/
 
 # Misc
