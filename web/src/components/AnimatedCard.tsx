@@ -9,10 +9,10 @@ export function AnimatedCard({ className, children }: AnimatedCardProps) {
   return (
     <motion.article
       className={`animated-card ${className}`}
-      initial={reduced ? false : { opacity: 0.35, y: 8 }}
+      initial={reduced ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: reduced ? 0 : 0.4, ease: 'easeOut' }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: reduced ? 0 : 0.48, ease: 'easeOut' }}
       onPointerMove={(event) => {
         if (reduced || event.pointerType !== 'mouse') return;
         const card = event.currentTarget;

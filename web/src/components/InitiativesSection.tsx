@@ -1,3 +1,4 @@
+import { RevealSection } from '@/components/RevealSection';
 import { AnimatedCard } from '@/components/AnimatedCard';
 import {useEffect, useRef, useState} from 'react'
 import {ArrowRight, ChevronLeft, ChevronRight} from 'lucide-react'
@@ -53,7 +54,7 @@ export function InitiativesSection({onSelectInitiative}: InitiativesSectionProps
   }
 
   return (
-    <section className="initiatives-section" id="initiatives">
+    <RevealSection className="initiatives-section" id="initiatives">
       <div className="content-width">
         <div className="section-heading-row">
           <div>
@@ -110,6 +111,6 @@ export function InitiativesSection({onSelectInitiative}: InitiativesSectionProps
           ))}
         </div>
       </div>
-    </section>
+    </RevealSection>
   )
 }

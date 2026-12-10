@@ -2907,3 +2907,15 @@ h2 em {
 @media (prefers-reduced-motion: reduce) {
   .animated-card:hover { transform: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy-block,
+  .detail-article {
+    animation: reading-entrance 520ms ease-out both;
+  }
+}
+
+@keyframes reading-entrance {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

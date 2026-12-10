@@ -1,9 +1,10 @@
+import { RevealSection } from '@/components/RevealSection';
 import { ArrowDownRight } from 'lucide-react';
 import { storyContent } from '@/data/siteContent';
 
 export function StorySection() {
   return (
-    <section
+    <RevealSection
       className="story-section content-width"
       id="what-thanal-means"
       aria-labelledby="what-thanal-means-heading"
@@ -41,6 +42,6 @@ export function StorySection() {
           </span>
         </a>
       </div>
-    </section>
+    </RevealSection>
   );
 }
