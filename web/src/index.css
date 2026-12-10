@@ -2992,23 +2992,33 @@ h2 em {
 .gallery-lightbox {
   backdrop-filter: blur(8px);
   background: rgba(12, 31, 26, 0.94);
+  box-sizing: border-box;
   color: #f7f2e4;
   display: grid;
-  gap: 12px;
-  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
   inset: 0;
-  padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
-    max(16px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  max-height: 100dvh;
+  max-width: 100vw;
+  overflow: hidden;
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   position: fixed;
+  width: 100%;
   z-index: 50;
 }
 
 .lightbox-topbar {
   align-items: center;
   display: flex;
-  gap: 16px;
+  gap: 12px;
   justify-content: space-between;
   min-height: 44px;
+  min-width: 0;
+  width: 100%;
 }
 
 .lightbox-counter {
@@ -3056,9 +3066,13 @@ h2 em {
   align-items: center;
   display: flex;
   gap: 16px;
+  height: 100%;
   justify-content: center;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden;
   position: relative;
+  width: 100%;
 }
 
 .lightbox-media-wrap {
@@ -3066,8 +3080,10 @@ h2 em {
   display: flex;
   height: 100%;
   justify-content: center;
-  max-height: 74vh;
-  max-width: min(92vw, 1100px);
+  max-height: 100%;
+  max-width: min(100%, 1100px);
+  min-height: 0;
+  min-width: 0;
   width: 100%;
 }
 
@@ -3075,17 +3091,21 @@ h2 em {
 .lightbox-media-wrap video {
   border-radius: 10px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  max-height: 74vh;
+  display: block;
+  height: auto;
+  max-height: 100%;
   max-width: 100%;
   object-fit: contain;
+  width: auto;
 }
 
 .lightbox-iframe {
   aspect-ratio: 16 / 9;
   border: 0;
   border-radius: 10px;
-  max-height: 74vh;
-  width: min(90vw, 980px);
+  max-height: 100%;
+  max-width: 100%;
+  width: min(100%, 980px);
 }
 
 .lightbox-thumbs {
@@ -3094,9 +3114,11 @@ h2 em {
   justify-content: safe center;
   margin: 0 auto;
   max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   padding: 4px 4px 2px;
   scrollbar-width: none;
+  width: 100%;
 }
 
 .lightbox-thumbs::-webkit-scrollbar {
@@ -3143,10 +3165,11 @@ h2 em {
 
 @media (max-width: 720px) {
   .lightbox-nav {
+    bottom: 0;
     height: 38px;
+    margin-block: auto;
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 0;
     width: 38px;
     z-index: 2;
   }
