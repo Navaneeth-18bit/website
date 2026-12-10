@@ -21,7 +21,7 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Thanal MEC')
     .items([
-      singleton(S, 'siteSettings', 'Site & Contact Settings', CogIcon),
+      singleton(S, 'siteSettings', 'Site, Branding & Contact Settings', CogIcon),
       singleton(S, 'donationSettings', 'Donation QR & Bank Details', CreditCardIcon),
       singleton(S, 'homePage', 'Home Page (Slideshow & Numbers)', HomeIcon),
       S.divider(),

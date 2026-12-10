@@ -26,6 +26,11 @@ export interface SanityImage {
 export interface SiteSettings {
   _id: string;
   siteTitle: string;
+  primaryLogo?: SanityImage;
+  darkModeLogo?: SanityImage;
+  footerLogo?: SanityImage;
+  favicon?: SanityImage;
+  logoAltText?: string;
   donationsEnabled?: boolean;
   announcementText?: string;
   email: string;

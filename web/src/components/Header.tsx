@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { siteInfo } from '@/data/siteContent';
+import { SiteLogo } from '@/components/SiteLogo';
 import { useSiteData } from '@/lib/useSanityData';
 
 type HeaderProps = {
@@ -67,7 +68,7 @@ export function Header({ onDonateClick }: HeaderProps) {
       <div className="topbar-inner">
         <Link className="brand" to="/" aria-label={`${siteTitle} home`}>
           <span className="brand-mark">
-            <img src="/image.png" alt="Thanal MEC logo" />
+            <SiteLogo variant="header" />
           </span>
           <span className="brand-text">
             <strong>{siteTitle}</strong>
